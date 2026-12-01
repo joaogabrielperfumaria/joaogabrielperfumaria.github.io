@@ -1,0 +1,59 @@
+/* Página do curso Decants com Método — usa os tokens de ../css/styles.css */
+.curso { background: var(--paper); }
+.preview-bar { background: var(--bronze); color: var(--paper); text-align: center; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.5rem var(--gutter); }
+.curso-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--gutter); border-bottom: 1px solid var(--line); }
+.curso-brand { font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; }
+.curso-brand span { color: var(--ink-mute); }
+.curso-header-cta { padding: 0.7rem 1.2rem; }
+.curso-hero { max-width: 52rem; margin: 0 auto; padding: clamp(3.5rem, 10vw, 7rem) var(--gutter) clamp(3rem, 8vw, 5rem); }
+.curso-title { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.02; letter-spacing: -0.01em; margin: 0.6rem 0 1.2rem; }
+.curso-sub { font-family: var(--font-display); font-size: clamp(1.2rem, 2.6vw, 1.55rem); line-height: 1.35; color: var(--ink-soft); margin: 0 0 1.4rem; }
+.curso-lead { color: var(--ink-soft); max-width: 42rem; }
+.selo { display: inline-block; margin: 1.2rem 0 2rem; padding: 0.45rem 0.9rem; border: 1px solid var(--bronze-soft); color: var(--bronze); font-size: 0.82rem; letter-spacing: 0.03em; }
+.curso-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.curso-section { padding-left: var(--gutter); padding-right: var(--gutter); }
+.curso-section > .section-head, .curso-modules { max-width: 72rem; margin-left: auto; margin-right: auto; }
+.curso-narrow { max-width: 46rem; margin: 0 auto; }
+.curso-narrow p { color: var(--ink-soft); }
+.section--dark .curso-narrow p, .section--dark .curso-rules { color: rgba(250, 248, 244, 0.82); }
+.curso-quote { margin: 2rem 0 0; padding: 1.2rem 1.5rem; border-left: 2px solid var(--bronze); font-family: var(--font-display); font-size: 1.35rem; background: var(--paper-deep); }
+.curso-cols { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+@media (min-width: 760px) { .curso-cols { grid-template-columns: 1.4fr 1fr; } }
+.curso-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.curso-list li { position: relative; padding: 0.7rem 0 0.7rem 1.6rem; border-bottom: 1px solid var(--line); }
+.curso-list li::before { content: "—"; position: absolute; left: 0; color: var(--bronze); }
+.curso-list--no li::before { content: "×"; }
+.curso-disclosure { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--paper-deep); border: 1px solid var(--line); }
+.curso-rules { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.4; padding-left: 1.4rem; margin: 1.5rem 0 2rem; }
+.curso-rules li { margin: 0.6rem 0; }
+.curso-cycle { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze-soft) !important; }
+.curso-cycle span { margin: 0 0.4rem; }
+.curso-modules { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media (min-width: 640px) { .curso-modules { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .curso-modules { grid-template-columns: repeat(3, 1fr); } }
+.curso-modules article { background: var(--paper); padding: 1.5rem 1.4rem; }
+.curso-modules span { font-size: 0.75rem; letter-spacing: 0.14em; color: var(--bronze); }
+.curso-modules h3 { font-size: 1.3rem; margin: 0.4rem 0 0.5rem; }
+.curso-modules p { margin: 0; color: var(--ink-mute); font-size: 0.95rem; }
+.curso-example { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.45; color: var(--ink) !important; }
+.curso-note { font-size: 0.85rem; color: var(--ink-mute) !important; font-style: italic; }
+.curso-price { text-align: center; }
+.curso-price-value { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 4.5rem); color: var(--paper) !important; margin: 0.5rem 0; }
+.curso-price-terms { font-size: 0.88rem; }
+.curso-price .btn { margin: 1.2rem 0; }
+details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+summary { cursor: pointer; font-family: var(--font-display); font-size: 1.15rem; }
+details p { margin: 0.8rem 0 0; }
+.curso-footer { padding: 2.5rem var(--gutter); border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink-mute); max-width: 72rem; margin: 0 auto; }
+@media (max-width: 560px) {
+  .curso-brand span { display: none; }
+  .curso-header-cta { padding: 0.6rem 0.9rem; font-size: 0.7rem; }
+  .curso-ctas .btn { width: 100%; }
+}
+.curso-legal h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 1.5rem; }
+.curso-legal h2 { font-size: 1.35rem; margin: 2.2rem 0 0.8rem; }
+.curso-legal table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+.curso-legal th, .curso-legal td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.curso-legal blockquote { margin: 1rem 0 2rem; padding: 0.9rem 1.2rem; border-left: 2px solid var(--bronze); background: var(--paper-deep); }
+.curso-legal li { margin: 0.4rem 0; color: var(--ink-soft); }
+.curso-footer a { color: var(--ink-soft); }
