@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T01:25:07.616Z",
+  "updatedAt": "2026-12-02T13:57:43.642Z",
   "items": [
     {
       "id": "bdk-parfums-oud-abramad-100ml",
@@ -79,17 +79,6 @@
       "noBox": false,
       "price": 1230,
       "status": "Lançamento"
-    },
-    {
-      "id": "chambre52-tobacco-memories-extrait-52ml",
-      "slug": "chambre52-tobacco-memories",
-      "brand": "Chambre52",
-      "name": "Tobacco Memories",
-      "volume": "52ml",
-      "concentration": "Extrait",
-      "isTester": false,
-      "noBox": false,
-      "price": 1250
     },
     {
       "id": "christian-provenzano-mangostino-100ml",
@@ -203,16 +192,6 @@
       "price": 1250
     },
     {
-      "id": "hind-al-oud-emarati-oud-50ml",
-      "slug": "hind-al-oud-emarati-oud",
-      "brand": "Hind Al Oud",
-      "name": "Emarati Oud",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1250
-    },
-    {
       "id": "hind-al-oud-oud-zayed-50ml",
       "slug": "hind-al-oud-oud-zayed",
       "brand": "Hind Al Oud",
@@ -237,16 +216,6 @@
       "slug": "hind-al-oud-pink-musk",
       "brand": "Hind Al Oud",
       "name": "Pink Musk",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1250
-    },
-    {
-      "id": "hind-al-oud-sheikh-a-50ml",
-      "slug": "hind-al-oud-sheikh-a",
-      "brand": "Hind Al Oud",
-      "name": "Sheikh A",
       "volume": "50ml",
       "isTester": false,
       "noBox": false,
