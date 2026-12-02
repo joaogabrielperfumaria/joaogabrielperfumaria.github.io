@@ -226,3 +226,27 @@ h1, h2, h3 { margin: 0; }
 .barra-cta small.inline { display: inline; }
 .cta--pequeno { white-space: nowrap; }
 @media (max-width: 560px) { .topo { padding-top: .6rem; padding-bottom: .6rem; } .topo-marca strong { font-size: 1rem; white-space: nowrap; } .cta--pequeno { padding: .55rem .8rem; font-size: .78rem; } }
+
+/* Consentimento de cookies (Plano Diretor V2.0): três botões com o mesmo destaque, sem nada pré-marcado */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 var(--g) calc(1rem + env(safe-area-inset-bottom)); pointer-events: none; }
+.consent[hidden] { display: none; }
+.consent-caixa { pointer-events: auto; max-width: 44rem; margin: 0 auto; background: var(--preto-2); color: var(--creme); border: 1px solid var(--linha-esc); border-radius: var(--raio); padding: 1.1rem 1.2rem; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6); font-size: .86rem; line-height: 1.5; }
+.consent-caixa p { margin: 0 0 .8rem; }
+.consent-caixa a { color: var(--ouro-2); }
+.consent-titulo { font-family: var(--f-titulo); text-transform: uppercase; letter-spacing: .04em; font-size: 1rem; }
+.consent-prefs { display: grid; gap: .6rem; margin: 0 0 .9rem; }
+.consent-prefs[hidden] { display: none; }
+.consent-prefs label { display: flex; gap: .6rem; align-items: flex-start; }
+.consent-prefs input { margin-top: .25rem; accent-color: var(--ouro); }
+.consent-prefs small { display: block; color: rgba(246, 241, 231, .65); }
+.consent-botoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; }
+.consent-botoes button { font: 600 .82rem var(--f-texto); padding: .7rem .8rem; border-radius: 8px; border: 1px solid var(--ouro); background: transparent; color: var(--creme); cursor: pointer; }
+.consent-botoes button:hover, .consent-botoes button:focus-visible { background: var(--ouro); color: var(--preto); }
+.consent-botoes button[hidden] { display: none; }
+.link-consent { background: none; border: 0; padding: 0; font: inherit; color: rgba(246, 241, 231, .85); text-decoration: underline; cursor: pointer; }
+/* Headline do V2.0 é mais longa que o nome do curso: corpo menor para caber em até 4 linhas no celular */
+.heroi .titulo--heroi { font-size: clamp(2.1rem, 6.2vw, 3.9rem); }
+
+/* Aviso de regularidade (J1) */
+.antes-vender { max-width: 46rem; margin: 2rem auto 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--ouro-esc); background: rgba(214, 170, 78, .08); border-radius: 0 10px 10px 0; font-size: .98rem; line-height: 1.6; }
+.antes-vender strong { color: var(--ouro-esc); }

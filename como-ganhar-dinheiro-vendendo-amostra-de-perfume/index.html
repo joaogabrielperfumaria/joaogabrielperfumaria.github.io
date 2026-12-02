@@ -15,6 +15,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="venda.css" />
+  <script>
+    /* Google Consent Mode v2, modo básico: tudo negado até a escolha do visitante.
+       Nenhuma ferramenta de análise ou marketing é carregada antes do consentimento (ver o script no fim da página). */
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 });
+  </script>
 </head>
 <body class="venda">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -22,7 +29,7 @@
   <header class="topo">
     <a class="topo-marca" href="#topo"><strong>João Gabriel</strong><span>Negócios em Perfumaria</span></a>
     <!-- Checkout Hotmart do produto 9112360 -->
-    <a class="cta cta--pequeno" href="https://pay.hotmart.com/V108732157Q" data-checkout>Quero o curso</a>
+    <a class="cta cta--pequeno" href="https://pay.hotmart.com/V108732157Q" data-checkout data-cta="topo">Quero o curso</a>
   </header>
 
   <main id="conteudo">
@@ -30,16 +37,16 @@
     <section class="heroi" id="topo">
       <div class="heroi-grade">
         <div>
-          <p class="sobre">Pare de vender decant no achismo</p>
-          <h1 class="titulo">Como ganhar dinheiro <em>vendendo amostra de perfume</em></h1>
-          <p class="lead">O método de quem está do outro lado do balcão desde 2020 para decidir o que comprar, quanto cobrar, quando repor e como montar splits sabendo, antes de comprar, quanto você pode perder.</p>
+          <p class="sobre">Curso · Como ganhar dinheiro vendendo amostra de perfume</p>
+          <h1 class="titulo titulo--heroi">Entender de perfumes é diferente de <em>entender do negócio de perfumes.</em></h1>
+          <p class="lead">Aprenda a estruturar uma operação de decants com critérios comerciais, financeiros e estratégicos, da escolha das fragrâncias à precificação e à gestão do estoque. O método de quem está do outro lado do balcão desde 2020.</p>
           <ul class="beneficios">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Preço mínimo de cada tamanho, antes de anunciar</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.6 4-5"/></svg>Splits com cobertura e cenário de estresse</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Fornecedor avaliado antes da primeira compra</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Estoque que gira, em vez de capital parado</li>
           </ul>
-          <a class="cta" href="https://pay.hotmart.com/V108732157Q" data-checkout>Quero o curso agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="cta" href="https://pay.hotmart.com/V108732157Q" data-checkout data-cta="heroi">Quero estruturar meu negócio de decants <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <ul class="selos"><li>Acesso imediato</li><li>Pagamento seguro pela Hotmart</li><li>7 dias de garantia</li></ul>
         </div>
         <div class="pilha" aria-hidden="true">
@@ -51,12 +58,27 @@
       </div>
     </section>
 
+    <!-- VSL (Plano Diretor V2.0): bloco desativado até o vídeo existir e ser aprovado.
+         Para ativar: descomentar, apontar o src do vídeo e conferir no celular. Não publicar com espaço vazio.
+    <section class="secao centro" id="vsl">
+      <div class="miolo">
+        <p class="sobre">Assista antes de decidir</p>
+        <h2 class="titulo">Do perfume <em>ao negócio de perfumes.</em></h2>
+        <div class="video-moldura">
+          <video controls preload="none" playsinline poster="midia/vsl-poster.jpg" width="1920" height="1080">
+            <source src="midia/vsl.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+    -->
+
     <!-- Vídeo -->
     <section class="secao centro">
       <div class="miolo">
         <p class="sobre">Veja na prática</p>
         <h2 class="titulo">Da bancada <em>ao envio.</em></h2>
-        <p class="lead">Um trecho da aula animada do módulo de operação: como fracionar um split passo a passo, sem contaminar, sem perder perfume e sem quebrar o frasco.</p>
+        <p class="lead">Um trecho da aula animada do módulo de operação: como fracionar um split passo a passo, sem contaminar, sem perder perfume e sem quebrar o frasco. A técnica é parte do método. Vender decants exige licença sanitária e as condições que o M10 detalha.</p>
         <div class="video-moldura">
           <video controls preload="none" playsinline poster="midia/previa-poster.jpg" width="1280" height="720">
             <source src="midia/previa-fracionamento.mp4" type="video/mp4" />
@@ -193,6 +215,7 @@
             </ul>
           </div>
         </div>
+        <p class="antes-vender revela"><strong>Antes de vender.</strong> O curso ensina a decidir com números: o que comprar, quanto cobrar, quando repor. Fracionar perfume para venda tem exigências sanitárias próprias, e o método mostra quais são e trata cada uma como condição antes da primeira venda.</p>
       </div>
     </section>
 
@@ -235,7 +258,7 @@
             <strong>R$ 1.117</strong>
             <span>à vista ou em até 12x no cartão</span>
           </div>
-          <a class="cta cta--largo" href="https://pay.hotmart.com/V108732157Q" data-checkout>Quero acesso agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
+          <a class="cta cta--largo" href="https://pay.hotmart.com/V108732157Q" data-checkout data-cta="oferta">Quero estruturar meu negócio de decants <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
           <ul class="selos"><li>Acesso imediato</li><li>Pagamento seguro</li><li>7 dias de garantia</li></ul>
           <p class="ancora">Menos do que um único frasco de nicho parado na prateleira.</p>
         </div>
@@ -260,28 +283,49 @@
         <h2 class="titulo">Ainda com dúvida?</h2>
         <div class="perguntas">
           <details><summary>Preciso ter experiência com perfumes?</summary><p>Não. O método começa pela base e ensina a decidir pela demanda. Conhecer perfumes ajuda, mas não substitui as contas.</p></details>
-          <details><summary>Serve para quem ainda não vende nada?</summary><p>Sim. O M06 mostra como começar sem nenhum cliente, antes de comprar o primeiro frasco, e o plano de 90 dias organiza os primeiros passos.</p></details>
+          <details><summary>Serve para quem ainda não vende nada?</summary><p>Sim. O M06 mostra como começar sem nenhum cliente, antes de comprar o primeiro frasco, e o plano de 90 dias organiza os primeiros passos. O M10 mostra o que precisa estar resolvido antes da primeira venda.</p></details>
           <details><summary>Onde compro os perfumes?</summary><p>Na minha loja, <a href="/">joaogabrielperfumaria.com.br</a>, há perfumes a pronta entrega. Existem outras formas de comprar, e o método ensina a avaliar qualquer fornecedor antes de fechar negócio.</p></details>
           <details><summary>Posso usar os meus números?</summary><p>Sim. Cada exemplo traz a conta completa, e a planilha recalcula tudo com os seus custos, preços e prazos.</p></details>
           <details><summary>Serve para designer e árabes?</summary><p>Sim. As diferenças de preço e de concorrência de cada categoria estão no M01. O foco principal é nicho e ultra-nicho.</p></details>
           <details><summary>O que eu consigo fazer depois do método?</summary><p>Calcular o custo real e o preço mínimo de cada tamanho, decidir entre comprar, abrir split, adiar ou não comprar, montar splits com cobertura e fechar o mês sabendo exatamente quanto o negócio deu.</p></details>
-          <details><summary>E a parte legal?</summary><p>O M10 mostra as quatro frentes de regularidade (empresarial, fiscal, sanitária e comercial) e traz as perguntas prontas para você levar ao advogado e ao contador e operar regularizado.</p></details>
+          <details><summary>E a parte legal?</summary><p>Vender decants é atividade regulada pela Anvisa. A RDC 108/2005 exige estabelecimento com licença sanitária, notificação à vigilância sanitária e contrato com o fabricante ou importador, além de regras de rótulo e lote. O M10 detalha cada exigência e traz as perguntas para você confirmar com advogado e contador se e como a sua operação pode ser regularizada, antes de investir.</p></details>
+          <details><summary>Por que o curso custa R$ 1.117?</summary><p>Porque é um sistema completo de decisão, e não uma aula solta: 11 módulos, 57 exercícios com gabarito, planilha de decisão com 9 abas, 14 checklists e modelos, a aula animada do fracionamento e o guia de insumos, com as contas encadeadas para você usar com os seus números. O preço não depende de promessa de ganho, e você tem 7 dias para pedir o reembolso.</p></details>
+          <details><summary>Preciso de muito dinheiro para começar?</summary><p>O curso não exige um valor mínimo de investimento. Ele ensina a definir o seu limite de perda antes de olhar qualquer perfume, a começar com um catálogo enxuto e a comprar pela demanda, e não pelo gosto.</p></details>
+          <details><summary>O que tem aqui que eu não encontro de graça na internet?</summary><p>Na internet há pedaços, inclusive no meu canal. Aqui está o método inteiro, em ordem: as três regras, o ciclo de decisão, as contas de custo, preço, estoque e split, a planilha que faz essas contas e as fichas para aplicar no seu negócio.</p></details>
           <details><summary>Como recebo o material?</summary><p>Pela área de membros da Hotmart, logo depois da confirmação do pagamento. O acesso chega no e-mail usado na compra.</p></details>
           <details><summary>Quais são as formas de pagamento?</summary><p>Cartão de crédito em até 12x e as demais opções que a Hotmart oferecer no checkout. O valor de cada parcela aparece antes de você confirmar.</p></details>
         </div>
-        <a class="cta cta--fim" href="https://pay.hotmart.com/V108732157Q" data-checkout>Quero o curso agora</a>
+        <a class="cta cta--fim" href="https://pay.hotmart.com/V108732157Q" data-checkout data-cta="faq">Quero estruturar meu negócio de decants</a>
       </div>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>João Gabriel | Negócios em Perfumaria · JGG Promoção em Vendas Ltda · CNPJ 66.926.233/0001-28 · Ribeirão Preto/SP · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="mailto:jggomes.perfumes@gmail.com">jggomes.perfumes@gmail.com</a></p>
+    <p>João Gabriel | Negócios em Perfumaria · JGG Promoção em Vendas Ltda · CNPJ 66.926.233/0001-28 · Ribeirão Preto/SP · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="mailto:jggomes.perfumes@gmail.com">jggomes.perfumes@gmail.com</a> · <button type="button" class="link-consent" data-consent-abrir>Preferências de cookies</button></p>
     <p>Produto digital entregue pela área de membros da Hotmart.</p>
   </footer>
 
+  <div class="consent" id="consent" role="dialog" aria-labelledby="consent-titulo" hidden>
+    <div class="consent-caixa">
+      <p class="consent-titulo" id="consent-titulo">Cookies e privacidade</p>
+      <p>Usamos cookies necessários para a página funcionar. Com a sua permissão, também usamos ferramentas de análise (Google Analytics) e de marketing (Meta e Google Ads) para medir visitas e anúncios. Você pode mudar a escolha quando quiser em “Preferências de cookies”, no rodapé. <a href="privacidade.html">Política de privacidade</a>.</p>
+      <div class="consent-prefs" id="consent-prefs" hidden>
+        <label><input type="checkbox" checked disabled /> <span><b>Necessários</b> <small>Sempre ativos: guardam a sua escolha e a origem da visita.</small></span></label>
+        <label><input type="checkbox" id="consent-analise" /> <span><b>Análise</b> <small>Google Analytics, para entender como a página é usada.</small></span></label>
+        <label><input type="checkbox" id="consent-marketing" /> <span><b>Marketing</b> <small>Meta Pixel e Google Ads, para medir os anúncios.</small></span></label>
+      </div>
+      <div class="consent-botoes">
+        <button type="button" data-consent="recusar">Recusar</button>
+        <button type="button" data-consent="preferencias">Preferências</button>
+        <button type="button" data-consent="salvar" hidden>Salvar escolhas</button>
+        <button type="button" data-consent="aceitar">Aceitar todos</button>
+      </div>
+    </div>
+  </div>
+
   <div class="barra-cta" id="barra-cta">
     <div><small>Curso completo</small><b>R$ 1.117</b> <small class="inline">ou até 12x</small></div>
-    <a class="cta cta--pequeno" href="https://pay.hotmart.com/V108732157Q" data-checkout>Quero o curso</a>
+    <a class="cta cta--pequeno" href="https://pay.hotmart.com/V108732157Q" data-checkout data-cta="barra">Quero o curso</a>
   </div>
 
   <script>
@@ -316,6 +360,136 @@
       barra.classList.toggle("visivel", heroi.getBoundingClientRect().bottom < 0 && !(r.top < innerHeight && r.bottom > 0));
     }
     addEventListener("scroll", barraVisivel, { passive: true }); barraVisivel();
+  })();
+  </script>
+  <script>
+  /* Atribuição, eventos e consentimento — Plano Diretor V2.0 (interno/05-comercial/rastreamento.md). */
+  (function () {
+    /* IDs públicos. Ficam vazios até o João informar; vazios, nada é carregado.
+       Nunca colocar aqui token da API de Conversões, da Hotmart ou do Google Ads. */
+    var CONFIG = { GTM_ID: "", META_PIXEL_ID: "" };
+    var VERSAO = 1, CHAVE = "jg_consent_v1", ATRIB = "jg_atrib_v1";
+    var PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"];
+    var VALIDO = /^[A-Za-z0-9._~-]{1,100}$/;
+
+    /* 1. Origem da visita: lida da URL, guardada na sessão e repassada a todos os links do checkout. */
+    var atrib = {};
+    try { atrib = JSON.parse(sessionStorage.getItem(ATRIB)) || {}; } catch (e) { atrib = {}; }
+    var url = new URLSearchParams(location.search), novo = {}, temNovo = false;
+    PARAMS.forEach(function (k) { var v = url.get(k); if (v !== null && VALIDO.test(v)) { novo[k] = v; temNovo = true; } });
+    if (temNovo) { atrib = novo; try { sessionStorage.setItem(ATRIB, JSON.stringify(atrib)); } catch (e) {} }
+    if (atrib.src && !atrib.sck) { atrib.sck = atrib.src; }
+    document.querySelectorAll("a[data-checkout]").forEach(function (a) {
+      try {
+        var u = new URL(a.getAttribute("href"));
+        PARAMS.forEach(function (k) { if (atrib[k]) { u.searchParams.set(k, atrib[k]); } });
+        a.href = u.toString();
+      } catch (e) {}
+    });
+
+    /* 2. Consentimento. */
+    var estado = null;
+    function ler() { try { var c = JSON.parse(localStorage.getItem(CHAVE)); return c && c.v === VERSAO ? c : null; } catch (e) { return null; } }
+    function gravar(an, mk) {
+      var c = { v: VERSAO, analise: !!an, marketing: !!mk, data: new Date().toISOString() };
+      try { localStorage.setItem(CHAVE, JSON.stringify(c)); } catch (e) {}
+      return c;
+    }
+    function consentMode(c) {
+      var m = c.marketing ? "granted" : "denied";
+      gtag("consent", "update", { analytics_storage: c.analise ? "granted" : "denied", ad_storage: m, ad_user_data: m, ad_personalization: m });
+    }
+    function carregarGTM() {
+      if (!CONFIG.GTM_ID || window.__jgGTM) { return; }
+      window.__jgGTM = true;
+      dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CONFIG.GTM_ID);
+      document.head.appendChild(s);
+    }
+    function carregarPixel() {
+      if (!CONFIG.META_PIXEL_ID || window.fbq) { return; }
+      !function (f, b, e, v, n, t, s) { if (f.fbq) { return; } n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) { f._fbq = n; } n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("consent", "grant");
+      fbq("init", CONFIG.META_PIXEL_ID);
+      fbq("track", "PageView");
+    }
+    function ativar(c) {
+      consentMode(c);
+      if (c.analise || c.marketing) { carregarGTM(); }
+      if (c.marketing) { carregarPixel(); }
+    }
+    function apagarCookies() {
+      document.cookie.split(";").forEach(function (par) {
+        var nome = par.split("=")[0].trim();
+        if (!/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(nome)) { return; }
+        var partes = location.hostname.split(".");
+        document.cookie = nome + "=; Max-Age=0; path=/";
+        for (var i = 0; i < partes.length - 1; i++) {
+          var dom = partes.slice(i).join(".");
+          document.cookie = nome + "=; Max-Age=0; path=/; domain=" + dom;
+          document.cookie = nome + "=; Max-Age=0; path=/; domain=." + dom;
+        }
+      });
+    }
+
+    var painel = document.getElementById("consent"), prefs = document.getElementById("consent-prefs");
+    var cbAn = document.getElementById("consent-analise"), cbMk = document.getElementById("consent-marketing");
+    var bPrefs = painel.querySelector('[data-consent="preferencias"]'), bSalvar = painel.querySelector('[data-consent="salvar"]');
+    function abrir(comPrefs) {
+      cbAn.checked = !!(estado && estado.analise); cbMk.checked = !!(estado && estado.marketing);
+      prefs.hidden = !comPrefs; bPrefs.hidden = !!comPrefs; bSalvar.hidden = !comPrefs;
+      painel.hidden = false;
+    }
+    function fechar() { painel.hidden = true; }
+    function escolher(an, mk) {
+      var antes = estado;
+      estado = gravar(an, mk);
+      fechar();
+      var revogou = antes && ((antes.analise && !an) || (antes.marketing && !mk));
+      if (revogou) {
+        consentMode(estado);
+        if (window.fbq && antes.marketing && !mk) { fbq("consent", "revoke"); }
+        apagarCookies();
+        location.reload();
+        return;
+      }
+      ativar(estado);
+    }
+    painel.addEventListener("click", function (ev) {
+      var acao = ev.target.getAttribute && ev.target.getAttribute("data-consent");
+      if (acao === "aceitar") { escolher(true, true); }
+      else if (acao === "recusar") { escolher(false, false); }
+      else if (acao === "preferencias") { abrir(true); }
+      else if (acao === "salvar") { escolher(cbAn.checked, cbMk.checked); }
+    });
+    document.querySelectorAll("[data-consent-abrir]").forEach(function (b) { b.addEventListener("click", function () { abrir(true); }); });
+
+    estado = ler();
+    if (estado) { ativar(estado); } else { abrir(false); }
+
+    /* 3. Eventos da jornada (sem dado pessoal). O início do checkout e a compra são medidos pela Hotmart, não aqui. */
+    function pixelOk() { return estado && estado.marketing && CONFIG.META_PIXEL_ID && window.fbq; }
+    var preco = document.querySelector("#oferta .preco"), viu = false;
+    if (preco && "IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !viu) {
+            viu = true; obs.disconnect();
+            dataLayer.push({ event: "view_content", conteudo: "oferta" });
+            if (pixelOk()) { fbq("track", "ViewContent", { content_name: "Curso decants", currency: "BRL", value: 1117 }); }
+          }
+        });
+      }, { threshold: 0.6 });
+      obs.observe(preco);
+    }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[data-checkout]");
+      if (!a) { return; }
+      var pos = a.getAttribute("data-cta") || "outro";
+      dataLayer.push({ event: "cta_click", cta_posicao: pos });
+      if (pixelOk()) { fbq("trackCustom", "CTAClick", { posicao: pos }); }
+    });
   })();
   </script>
 </body>
