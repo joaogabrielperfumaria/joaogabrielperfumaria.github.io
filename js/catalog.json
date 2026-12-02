@@ -1,21 +1,11 @@
 {
-  "updatedAt": "2026-12-02T01:09:22.265Z",
+  "updatedAt": "2026-12-02T01:25:07.616Z",
   "items": [
     {
       "id": "bdk-parfums-oud-abramad-100ml",
       "slug": "bdk-parfums-oud-abramad",
       "brand": "BDK Parfums",
       "name": "Oud Abramad",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1170
-    },
-    {
-      "id": "bdk-parfums-vanille-caviar-100ml",
-      "slug": "bdk-parfums-vanille-caviar",
-      "brand": "BDK Parfums",
-      "name": "Vanille Caviar",
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
@@ -112,30 +102,10 @@
       "price": 1390
     },
     {
-      "id": "christian-provenzano-onda-de-mar-100ml",
-      "slug": "christian-provenzano-onda-de-mar",
-      "brand": "Christian Provenzano",
-      "name": "Onda de Mar",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1390
-    },
-    {
       "id": "christian-provenzano-patchouli-noir-100ml",
       "slug": "christian-provenzano-patchouli-noir",
       "brand": "Christian Provenzano",
       "name": "Patchouli Noir",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1390
-    },
-    {
-      "id": "christian-provenzano-rocca-100ml",
-      "slug": "christian-provenzano-rocca",
-      "brand": "Christian Provenzano",
-      "name": "Rocca",
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
