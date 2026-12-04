@@ -86,6 +86,15 @@ h1, h2, h3 { margin: 0; }
 .video-moldura { position: relative; max-width: 56rem; margin: 2.2rem auto 0; border-radius: var(--raio); overflow: hidden; background: #000; box-shadow: 0 30px 70px -25px rgba(0, 0, 0, .55); outline: 1px solid var(--linha); }
 .video-moldura video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .video-legenda { font-size: .85rem; color: var(--tinta-2); margin-top: 1rem; }
+.vsl { aspect-ratio: 16 / 9; }
+.vsl iframe, .vsl-play { display: block; width: 100%; height: 100%; border: 0; }
+.vsl-play { position: relative; padding: 0; background: #000; cursor: pointer; }
+.vsl-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vsl-botao { position: absolute; left: 6.2%; bottom: 9%; display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.3rem .7rem 1rem; border-radius: 999px;
+  font: 600 1rem/1 Inter, system-ui, sans-serif; letter-spacing: .02em; background: #d6aa4e; color: #17161a; box-shadow: 0 12px 34px rgba(0, 0, 0, .55); transition: transform .2s, background .2s; }
+.vsl-botao svg { width: 1.3rem; height: 1.3rem; }
+.vsl-play:hover .vsl-botao, .vsl-play:focus-visible .vsl-botao { transform: scale(1.05); background: #e7c070; }
+@media (max-width: 600px) { .vsl-botao { font-size: .8rem; padding: .5rem .9rem .5rem .7rem; bottom: 6%; } .vsl-botao svg { width: 1rem; height: 1rem; } }
 
 /* Números */
 .numeros { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; overflow: hidden; margin-top: 2.5rem; }
