@@ -122,6 +122,9 @@ const CONCENTRATIONS = [
 /** Marcas cujos itens disponíveis levam o selo "Lançamento"; as demais não têm selo. */
 const LANCAMENTO_MARCAS = new Set(["bortnikoff"]);
 
+/** "Marcas" do estoque que não são perfumes (ex.: link de pagamento) e ficam fora do catálogo. */
+const IGNORAR_MARCAS = new Set(["cartao"]);
+
 function slugify(text) {
   return text
     .normalize("NFD")
@@ -195,6 +198,7 @@ const items = [];
 const errors = [];
 const warnings = [];
 for (const row of rows) {
+  if (IGNORAR_MARCAS.has(slugify(row.brand ?? ""))) continue;
   const r = parseProduct(row);
   if (r.error) errors.push(r.error);
   else {
