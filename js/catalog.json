@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T01:09:50.916Z",
+  "updatedAt": "2026-12-09T01:09:34.722Z",
   "items": [
     {
       "id": "bdk-parfums-oud-abramad-100ml",
@@ -661,16 +661,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1350
-    },
-    {
-      "id": "xerjoff-starlight-50ml",
-      "slug": "xerjoff-starlight",
-      "brand": "Xerjoff",
-      "name": "Starlight",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 990
     },
     {
       "id": "xerjoff-torino21-100ml",
