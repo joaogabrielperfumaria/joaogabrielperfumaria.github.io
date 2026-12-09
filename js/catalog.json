@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:09:34.722Z",
+  "updatedAt": "2026-12-09T20:22:25.985Z",
   "items": [
     {
       "id": "bdk-parfums-oud-abramad-100ml",
@@ -20,16 +20,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1200
-    },
-    {
-      "id": "boadicea-the-victorious-amber-sapphire-100ml",
-      "slug": "boadicea-the-victorious-amber-sapphire",
-      "brand": "Boadicea The Victorious",
-      "name": "Amber Sapphire",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 2700
     },
     {
       "id": "boadicea-the-victorious-royal-sapphires-collection",
