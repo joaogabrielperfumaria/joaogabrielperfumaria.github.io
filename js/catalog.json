@@ -1,6 +1,37 @@
 {
-  "updatedAt": "2026-12-09T20:22:25.985Z",
+  "updatedAt": "2026-12-12T02:10:19.379Z",
   "items": [
+    {
+      "id": "amouage-interlude-53-extrait-100ml",
+      "slug": "amouage-interlude-53",
+      "brand": "Amouage",
+      "name": "Interlude 53",
+      "volume": "100ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 2250
+    },
+    {
+      "id": "amouage-line-618-100ml",
+      "slug": "amouage-line-618",
+      "brand": "Amouage",
+      "name": "Line 618",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 2450
+    },
+    {
+      "id": "amouage-remain-100ml",
+      "slug": "amouage-remain",
+      "brand": "Amouage",
+      "name": "Remain",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 2350
+    },
     {
       "id": "bdk-parfums-oud-abramad-100ml",
       "slug": "bdk-parfums-oud-abramad",
@@ -20,6 +51,16 @@
       "isTester": false,
       "noBox": false,
       "price": 1200
+    },
+    {
+      "id": "boadicea-the-victorious-noble-special-edition-100ml",
+      "slug": "boadicea-the-victorious-noble-special-edition",
+      "brand": "Boadicea The Victorious",
+      "name": "Noble Special Edition",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 2950
     },
     {
       "id": "boadicea-the-victorious-royal-sapphires-collection",
@@ -101,16 +142,6 @@
       "price": 980
     },
     {
-      "id": "creed-love-in-black-75ml",
-      "slug": "creed-love-in-black",
-      "brand": "Creed",
-      "name": "Love In Black",
-      "volume": "75ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1450
-    },
-    {
       "id": "creed-royal-princess-oud-75ml",
       "slug": "creed-royal-princess-oud",
       "brand": "Creed",
@@ -151,6 +182,26 @@
       "price": 1750
     },
     {
+      "id": "goldfield-banks-ingenious-ginger-100ml",
+      "slug": "goldfield-banks-ingenious-ginger",
+      "brand": "Goldfield & Banks",
+      "name": "Ingenious Ginger",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1120
+    },
+    {
+      "id": "goldfield-banks-sunset-hour-dark-peach-100ml",
+      "slug": "goldfield-banks-sunset-hour-dark-peach",
+      "brand": "Goldfield & Banks",
+      "name": "Sunset Hour Dark Peach",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1250
+    },
+    {
       "id": "gritti-chantilly-edp-100ml",
       "slug": "gritti-chantilly",
       "brand": "Gritti",
@@ -160,6 +211,16 @@
       "isTester": false,
       "noBox": false,
       "price": 900
+    },
+    {
+      "id": "hind-al-oud-alifi-50ml",
+      "slug": "hind-al-oud-alifi",
+      "brand": "Hind Al Oud",
+      "name": "Alifi",
+      "volume": "50ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1290
     },
     {
       "id": "hind-al-oud-oud-zayed-50ml",
@@ -212,16 +273,6 @@
       "price": 1270
     },
     {
-      "id": "house-of-bo-cosmos-75ml",
-      "slug": "house-of-bo-cosmos",
-      "brand": "House of BŌ",
-      "name": "Cosmos",
-      "volume": "75ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1720
-    },
-    {
       "id": "house-of-bo-el-sireno-40ml",
       "slug": "house-of-bo-el-sireno",
       "brand": "House of BŌ",
@@ -230,16 +281,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1270
-    },
-    {
-      "id": "house-of-bo-el-sireno-75ml",
-      "slug": "house-of-bo-el-sireno",
-      "brand": "House of BŌ",
-      "name": "El Sireno",
-      "volume": "75ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1720
     },
     {
       "id": "house-of-bo-infinitoud-40ml",
@@ -282,6 +323,36 @@
       "price": 1720
     },
     {
+      "id": "house-of-sillage-love-is-in-the-air-75ml",
+      "slug": "house-of-sillage-love-is-in-the-air",
+      "brand": "House Of Sillage",
+      "name": "Love Is In The Air",
+      "volume": "75ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1550
+    },
+    {
+      "id": "initio-oud-for-grace-90ml",
+      "slug": "initio-oud-for-grace",
+      "brand": "Initio",
+      "name": "Oud for Grace",
+      "volume": "90ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1820
+    },
+    {
+      "id": "jazeel-millenium-star-100ml",
+      "slug": "jazeel-millenium-star",
+      "brand": "Jazeel",
+      "name": "Millenium Star",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 990
+    },
+    {
       "id": "kajal-homme-ii-100ml",
       "slug": "kajal-homme-ii",
       "brand": "Kajal",
@@ -312,16 +383,6 @@
       "price": 1800
     },
     {
-      "id": "lorenzo-pazzaglia-coffeee-passion-50ml",
-      "slug": "lorenzo-pazzaglia-coffeee-passion",
-      "brand": "Lorenzo Pazzaglia",
-      "name": "Coffeee Passion",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 990
-    },
-    {
       "id": "lorenzo-pazzaglia-pink-milk-50ml",
       "slug": "lorenzo-pazzaglia-pink-milk",
       "brand": "Lorenzo Pazzaglia",
@@ -342,15 +403,57 @@
       "price": 1040
     },
     {
-      "id": "maison-francis-kurkdjian-baccarat-rouge-540-edp-70ml",
-      "slug": "maison-francis-kurkdjian-baccarat-rouge-540",
-      "brand": "Maison Francis Kurkdjian",
-      "name": "Baccarat Rouge 540",
-      "volume": "70ml",
-      "concentration": "EDP",
+      "id": "loumari-maydan-extrait-100ml",
+      "slug": "loumari-maydan",
+      "brand": "Loumari",
+      "name": "Maydan",
+      "volume": "100ml",
+      "concentration": "Extrait",
       "isTester": false,
       "noBox": false,
-      "price": 1990
+      "price": 1630
+    },
+    {
+      "id": "loumari-noble-cavale-extrait-100ml",
+      "slug": "loumari-noble-cavale",
+      "brand": "Loumari",
+      "name": "Noble Cavale",
+      "volume": "100ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1630
+    },
+    {
+      "id": "loumari-saja-extrait-100ml",
+      "slug": "loumari-saja",
+      "brand": "Loumari",
+      "name": "Saja",
+      "volume": "100ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1630
+    },
+    {
+      "id": "mind-games-arabian-mate-100ml",
+      "slug": "mind-games-arabian-mate",
+      "brand": "Mind Games",
+      "name": "Arabian Mate",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 2250
+    },
+    {
+      "id": "mind-games-check-please-100ml",
+      "slug": "mind-games-check-please",
+      "brand": "Mind Games",
+      "name": "Check Please",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1690
     },
     {
       "id": "mind-games-checkmate-100ml",
@@ -383,14 +486,54 @@
       "price": 1950
     },
     {
-      "id": "nasomatto-baraonda-30ml",
-      "slug": "nasomatto-baraonda",
-      "brand": "Nasomatto",
-      "name": "Baraonda",
-      "volume": "30ml",
+      "id": "mind-games-knight-s-tour-100ml",
+      "slug": "mind-games-knight-s-tour",
+      "brand": "Mind Games",
+      "name": "Knight's Tour",
+      "volume": "100ml",
       "isTester": false,
       "noBox": false,
-      "price": 890
+      "price": 2250
+    },
+    {
+      "id": "mind-games-queening-100ml",
+      "slug": "mind-games-queening",
+      "brand": "Mind Games",
+      "name": "Queening",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1690
+    },
+    {
+      "id": "mind-games-queenside-100ml",
+      "slug": "mind-games-queenside",
+      "brand": "Mind Games",
+      "name": "Queenside",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 2050
+    },
+    {
+      "id": "mind-games-the-forward-100ml",
+      "slug": "mind-games-the-forward",
+      "brand": "Mind Games",
+      "name": "The Forward",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1650
+    },
+    {
+      "id": "narcotica-dulce-diablo-100ml",
+      "slug": "narcotica-dulce-diablo",
+      "brand": "Narcotica",
+      "name": "Dulce Diablo",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1600
     },
     {
       "id": "nasomatto-black-afgano-30ml",
@@ -431,6 +574,16 @@
       "isTester": false,
       "noBox": false,
       "price": 850
+    },
+    {
+      "id": "ormonde-jayne-arabesque-88ml",
+      "slug": "ormonde-jayne-arabesque",
+      "brand": "Ormonde Jayne",
+      "name": "Arabesque",
+      "volume": "88ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1120
     },
     {
       "id": "orto-parisi-boccanera-50ml",
@@ -493,6 +646,16 @@
       "price": 1290
     },
     {
+      "id": "parfums-d-elmar-elixir-d-amour-60ml",
+      "slug": "parfums-d-elmar-elixir-d-amour",
+      "brand": "Parfums d'Elmar",
+      "name": "Elixir d'Amour",
+      "volume": "60ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1390
+    },
+    {
       "id": "parfums-d-elmar-zaya-60ml",
       "slug": "parfums-d-elmar-zaya",
       "brand": "Parfums d'Elmar",
@@ -503,14 +666,164 @@
       "price": 1350
     },
     {
-      "id": "rosendo-mateu-10-100ml",
-      "slug": "rosendo-mateu-10",
+      "id": "parfums-de-marly-althair-exclusif-125ml",
+      "slug": "parfums-de-marly-althair-exclusif",
+      "brand": "Parfums de Marly",
+      "name": "Althair Exclusif",
+      "volume": "125ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1920
+    },
+    {
+      "id": "pernoire-amoral-extrait-50ml",
+      "slug": "pernoire-amoral",
+      "brand": "Pernoire",
+      "name": "Amoral",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1350
+    },
+    {
+      "id": "pernoire-kama-extrait-50ml",
+      "slug": "pernoire-kama",
+      "brand": "Pernoire",
+      "name": "Kama",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1350
+    },
+    {
+      "id": "pernoire-luvani-extrait-50ml",
+      "slug": "pernoire-luvani",
+      "brand": "Pernoire",
+      "name": "Luvani",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1420
+    },
+    {
+      "id": "pernoire-masar-extrait-50ml",
+      "slug": "pernoire-masar",
+      "brand": "Pernoire",
+      "name": "Masar",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1360
+    },
+    {
+      "id": "pernoire-naki-extrait-50ml",
+      "slug": "pernoire-naki",
+      "brand": "Pernoire",
+      "name": "Naki",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1350
+    },
+    {
+      "id": "pernoire-otimo-extrait-50ml",
+      "slug": "pernoire-otimo",
+      "brand": "Pernoire",
+      "name": "Otimo",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1365
+    },
+    {
+      "id": "pernoire-oudian-extrait-50ml",
+      "slug": "pernoire-oudian",
+      "brand": "Pernoire",
+      "name": "Oudian",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1420
+    },
+    {
+      "id": "pernoire-poka-extrait-50ml",
+      "slug": "pernoire-poka",
+      "brand": "Pernoire",
+      "name": "Poka",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1420
+    },
+    {
+      "id": "pernoire-tierra-extrait-50ml",
+      "slug": "pernoire-tierra",
+      "brand": "Pernoire",
+      "name": "Tierra",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1365
+    },
+    {
+      "id": "pernoire-vitias-extrait-50ml",
+      "slug": "pernoire-vitias",
+      "brand": "Pernoire",
+      "name": "Vitias",
+      "volume": "50ml",
+      "concentration": "Extrait",
+      "isTester": false,
+      "noBox": false,
+      "price": 1350
+    },
+    {
+      "id": "regalien-anemos-cappadocia-wild-80ml",
+      "slug": "regalien-anemos-cappadocia-wild",
+      "brand": "Regalien",
+      "name": "Anemos: Cappadocia Wild",
+      "volume": "80ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1350
+    },
+    {
+      "id": "regalien-hammam-80ml",
+      "slug": "regalien-hammam",
+      "brand": "Regalien",
+      "name": "Hammam",
+      "volume": "80ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1250
+    },
+    {
+      "id": "rosendo-mateu-5-100ml-tester",
+      "slug": "rosendo-mateu-5",
       "brand": "Rosendo Mateu",
-      "name": "10",
+      "name": "5",
+      "volume": "100ml",
+      "isTester": true,
+      "noBox": false,
+      "price": 830
+    },
+    {
+      "id": "rosendo-mateu-5-elixir-100ml",
+      "slug": "rosendo-mateu-5-elixir",
+      "brand": "Rosendo Mateu",
+      "name": "5 Elixir",
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
-      "price": 850
+      "price": 1320
     },
     {
       "id": "sasva-forbidden-words-bombay-gourmand-100ml",
@@ -533,6 +846,156 @@
       "price": 1150
     },
     {
+      "id": "sospiro-dolce-melodia-100ml",
+      "slug": "sospiro-dolce-melodia",
+      "brand": "Sospiro",
+      "name": "Dolce Melodia",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1200
+    },
+    {
+      "id": "sospiro-mezzo-100ml",
+      "slug": "sospiro-mezzo",
+      "brand": "Sospiro",
+      "name": "Mezzo",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1350
+    },
+    {
+      "id": "tauer-l-air-du-desert-marocain-noir-50ml",
+      "slug": "tauer-l-air-du-desert-marocain-noir",
+      "brand": "Tauer",
+      "name": "L'Air du Désert Marocain Noir",
+      "volume": "50ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1590
+    },
+    {
+      "id": "thameen-opaline-50ml",
+      "slug": "thameen-opaline",
+      "brand": "Thameen",
+      "name": "Opaline",
+      "volume": "50ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1090
+    },
+    {
+      "id": "unique-e-luxury-aphrodisiac-touch-100ml",
+      "slug": "unique-e-luxury-aphrodisiac-touch",
+      "brand": "Unique'E Luxury",
+      "name": "Aphrodisiac Touch",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1050
+    },
+    {
+      "id": "unique-e-luxury-beril-100ml",
+      "slug": "unique-e-luxury-beril",
+      "brand": "Unique'E Luxury",
+      "name": "Beril",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1100
+    },
+    {
+      "id": "unique-e-luxury-chypre-toscano-100ml",
+      "slug": "unique-e-luxury-chypre-toscano",
+      "brand": "Unique'E Luxury",
+      "name": "Chypre Toscano",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 990
+    },
+    {
+      "id": "unique-e-luxury-crush-on-me-100ml",
+      "slug": "unique-e-luxury-crush-on-me",
+      "brand": "Unique'E Luxury",
+      "name": "Crush on Me",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1490
+    },
+    {
+      "id": "unique-e-luxury-d-olcezza-100ml",
+      "slug": "unique-e-luxury-d-olcezza",
+      "brand": "Unique'E Luxury",
+      "name": "D'olcezza",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1490
+    },
+    {
+      "id": "unique-e-luxury-hidden-accords-100ml",
+      "slug": "unique-e-luxury-hidden-accords",
+      "brand": "Unique'E Luxury",
+      "name": "Hidden Accords",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1050
+    },
+    {
+      "id": "unique-e-luxury-istanbul-100ml",
+      "slug": "unique-e-luxury-istanbul",
+      "brand": "Unique'E Luxury",
+      "name": "Istanbul",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1050
+    },
+    {
+      "id": "unique-e-luxury-izmir-100ml",
+      "slug": "unique-e-luxury-izmir",
+      "brand": "Unique'E Luxury",
+      "name": "Izmir",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 980
+    },
+    {
+      "id": "unique-e-luxury-kutay-100ml",
+      "slug": "unique-e-luxury-kutay",
+      "brand": "Unique'E Luxury",
+      "name": "Kutay",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1190
+    },
+    {
+      "id": "unique-e-luxury-mangonifiscent-100ml",
+      "slug": "unique-e-luxury-mangonifiscent",
+      "brand": "Unique'E Luxury",
+      "name": "Mangonifiscent",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1530
+    },
+    {
+      "id": "unique-e-luxury-ocean-the-rive-100ml",
+      "slug": "unique-e-luxury-ocean-the-rive",
+      "brand": "Unique'E Luxury",
+      "name": "Ocean The Rive",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1490
+    },
+    {
       "id": "xerjoff-40knots-100ml",
       "slug": "xerjoff-40knots",
       "brand": "Xerjoff",
@@ -551,6 +1014,16 @@
       "isTester": false,
       "noBox": false,
       "price": 1590
+    },
+    {
+      "id": "xerjoff-avanguardia-100ml",
+      "slug": "xerjoff-avanguardia",
+      "brand": "Xerjoff",
+      "name": "Avanguardia",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1830
     },
     {
       "id": "xerjoff-blue-hope-100ml",
@@ -613,6 +1086,16 @@
       "price": 990
     },
     {
+      "id": "xerjoff-fierezza-100ml",
+      "slug": "xerjoff-fierezza",
+      "brand": "Xerjoff",
+      "name": "Fierezza",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1750
+    },
+    {
       "id": "xerjoff-gibeon-50ml",
       "slug": "xerjoff-gibeon",
       "brand": "Xerjoff",
@@ -643,14 +1126,14 @@
       "price": 930
     },
     {
-      "id": "xerjoff-sketchbook-p-33-blank-page-100ml",
-      "slug": "xerjoff-sketchbook-p-33-blank-page",
+      "id": "xerjoff-perseveranza-100ml",
+      "slug": "xerjoff-perseveranza",
       "brand": "Xerjoff",
-      "name": "Sketchbook P.33 Blank Page",
+      "name": "Perseveranza",
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
-      "price": 1350
+      "price": 1790
     },
     {
       "id": "xerjoff-torino21-100ml",
@@ -671,6 +1154,16 @@
       "isTester": false,
       "noBox": false,
       "price": 1190
+    },
+    {
+      "id": "yves-saint-laurent-tuxedo-sharp-patchouli-125ml",
+      "slug": "yves-saint-laurent-tuxedo-sharp-patchouli",
+      "brand": "Yves Saint Laurent",
+      "name": "Tuxedo Sharp Patchouli",
+      "volume": "125ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1850
     }
   ]
 }
