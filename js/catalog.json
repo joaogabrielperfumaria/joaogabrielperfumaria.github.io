@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T02:10:19.379Z",
+  "updatedAt": "2026-12-13T01:12:10.792Z",
   "items": [
     {
       "id": "amouage-interlude-53-extrait-100ml",
@@ -51,16 +51,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1200
-    },
-    {
-      "id": "boadicea-the-victorious-noble-special-edition-100ml",
-      "slug": "boadicea-the-victorious-noble-special-edition",
-      "brand": "Boadicea The Victorious",
-      "name": "Noble Special Edition",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 2950
     },
     {
       "id": "boadicea-the-victorious-royal-sapphires-collection",
@@ -351,16 +341,6 @@
       "isTester": false,
       "noBox": false,
       "price": 990
-    },
-    {
-      "id": "kajal-homme-ii-100ml",
-      "slug": "kajal-homme-ii",
-      "brand": "Kajal",
-      "name": "Homme II",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 800
     },
     {
       "id": "kajal-homme-iii-100ml",
@@ -786,16 +766,6 @@
       "price": 1350
     },
     {
-      "id": "regalien-anemos-cappadocia-wild-80ml",
-      "slug": "regalien-anemos-cappadocia-wild",
-      "brand": "Regalien",
-      "name": "Anemos: Cappadocia Wild",
-      "volume": "80ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1350
-    },
-    {
       "id": "regalien-hammam-80ml",
       "slug": "regalien-hammam",
       "brand": "Regalien",
@@ -920,16 +890,6 @@
       "slug": "unique-e-luxury-crush-on-me",
       "brand": "Unique'E Luxury",
       "name": "Crush on Me",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1490
-    },
-    {
-      "id": "unique-e-luxury-d-olcezza-100ml",
-      "slug": "unique-e-luxury-d-olcezza",
-      "brand": "Unique'E Luxury",
-      "name": "D'olcezza",
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
