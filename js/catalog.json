@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T01:12:10.792Z",
+  "updatedAt": "2026-12-14T01:09:28.644Z",
   "items": [
     {
       "id": "amouage-interlude-53-extrait-100ml",
@@ -301,16 +301,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1250
-    },
-    {
-      "id": "house-of-bo-oro-verde-75ml",
-      "slug": "house-of-bo-oro-verde",
-      "brand": "House of BŌ",
-      "name": "Oro Verde",
-      "volume": "75ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1720
     },
     {
       "id": "house-of-sillage-love-is-in-the-air-75ml",
@@ -1114,16 +1104,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1190
-    },
-    {
-      "id": "yves-saint-laurent-tuxedo-sharp-patchouli-125ml",
-      "slug": "yves-saint-laurent-tuxedo-sharp-patchouli",
-      "brand": "Yves Saint Laurent",
-      "name": "Tuxedo Sharp Patchouli",
-      "volume": "125ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1850
     }
   ]
 }
