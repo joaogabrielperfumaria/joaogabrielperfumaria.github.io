@@ -1,11 +1,12 @@
 /**
- * Orquestração da interface: catálogo, busca, filtros, drawer de detalhes,
+ * Orquestração da interface: catálogo, busca, filtros, jornada olfativa,
  * vídeos, navegação e microinterações. Todo conteúdo dinâmico é inserido
  * via textContent / createElement — nunca innerHTML com dados externos.
  */
 import { CONFIG } from "./config.js";
 import { loadCatalog, loadDesapegos } from "./data.js";
 import { FEATURED_VIDEOS } from "./videos.js";
+import { initJourney } from "./journey.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -176,7 +177,7 @@ function buildCard(perfume, index) {
   card.style.setProperty("--reveal-delay", `${Math.min(index % 6, 4) * 0.06}s`);
   card.setAttribute(
     "aria-label",
-    `Ver detalhes de ${perfume.brand} ${perfume.name}`
+    `Ver detalhes de ${perfume.fullName}`
   );
 
   // As primeiras imagens carregam de imediato; o resto sob demanda.
@@ -224,7 +225,8 @@ function buildCard(perfume, index) {
   info.appendChild(price);
   card.appendChild(info);
 
-  card.addEventListener("click", () => openDrawer(perfume));
+  card.setAttribute("aria-haspopup", "dialog");
+  card.addEventListener("click", () => journey.open(index));
   return card;
 }
 
@@ -278,6 +280,7 @@ function renderCatalog() {
   const empty = $("#catalog-empty");
   const count = $("#catalog-count");
   const results = applyFilters();
+  journey.setResults(results);
 
   grid.replaceChildren(...results.map((p, i) => buildCard(p, i)));
   observeReveals(grid);
@@ -378,235 +381,7 @@ async function initCatalog() {
   state.perfumes = perfumes;
   populateFilters();
   renderCatalog();
-}
-
-/* ── Perfil olfativo ──────────────────────────────────────── */
-
-function buildNoteTier(label, notes) {
-  const tier = document.createElement("div");
-  tier.className = "tier";
-
-  const name = document.createElement("span");
-  name.className = "tier-label";
-  name.textContent = label;
-
-  const list = document.createElement("span");
-  list.className = "tier-notes";
-  list.textContent = notes.join(" · ");
-
-  tier.append(name, list);
-  return tier;
-}
-
-/**
- * Renderiza a pirâmide olfativa quando a marca a divulga, ou a lista de
- * notas principais quando ela não separa em saída/coração/fundo.
- * Se não houver nenhum dado, a seção inteira não é exibida.
- */
-function appendOlfactoryProfile(body, perfume) {
-  const { notes, mainNotes, contents, family, perfumer, source } = perfume;
-  if (!notes && !mainNotes && !contents && !family) return;
-
-  body.appendChild(document.createElement("hr")).className = "drawer-divider";
-
-  const label = document.createElement("p");
-  label.className = "drawer-section-label";
-  // Kits não têm pirâmide própria: mostram as fragrâncias que trazem.
-  label.textContent = contents ? "Conteúdo do kit" : "Perfil olfativo";
-  body.appendChild(label);
-
-  if (family) {
-    const fam = document.createElement("p");
-    fam.className = "profile-family";
-    fam.textContent = family;
-    body.appendChild(fam);
-  }
-
-  if (notes) {
-    const pyramid = document.createElement("div");
-    pyramid.className = "pyramid";
-    const tiers = [
-      ["Saída", notes.top],
-      ["Coração", notes.heart],
-      ["Fundo", notes.base],
-    ];
-    for (const [tierLabel, list] of tiers) {
-      if (list?.length) pyramid.appendChild(buildNoteTier(tierLabel, list));
-    }
-    body.appendChild(pyramid);
-  } else if (mainNotes?.length) {
-    const pyramid = document.createElement("div");
-    pyramid.className = "pyramid";
-    pyramid.appendChild(buildNoteTier("Notas", mainNotes));
-    body.appendChild(pyramid);
-  } else if (contents?.length) {
-    const pyramid = document.createElement("div");
-    pyramid.className = "pyramid";
-    pyramid.appendChild(buildNoteTier("Inclui", contents));
-    body.appendChild(pyramid);
-  }
-
-  if (perfumer) {
-    const nose = document.createElement("p");
-    nose.className = "profile-meta";
-    nose.textContent = `Perfumista: ${perfumer}`;
-    body.appendChild(nose);
-  }
-
-  if (source) {
-    const credit = document.createElement("p");
-    credit.className = "profile-meta profile-source";
-    credit.textContent = `Composição informada por ${source}`;
-    body.appendChild(credit);
-  }
-}
-
-/* ── Drawer de detalhes ───────────────────────────────────── */
-
-let lastFocused = null;
-
-function openDrawer(perfume) {
-  const drawer = $("#drawer");
-  const overlay = $("#drawer-overlay");
-  const body = $("#drawer-body");
-  lastFocused = document.activeElement;
-
-  body.replaceChildren();
-
-  body.appendChild(buildVisual(perfume, "drawer-visual", { eager: true }));
-
-  const brand = document.createElement("p");
-  brand.className = "drawer-brand";
-  brand.textContent = perfume.brand;
-
-  const title = document.createElement("h2");
-  title.className = "drawer-title";
-  title.id = "drawer-title";
-  title.textContent = perfume.name;
-
-  body.append(brand, title);
-
-  const specs = document.createElement("div");
-  specs.className = "drawer-specs";
-  const chips = [
-    perfume.volume,
-    perfume.concentration,
-    perfume.isTester ? "Tester" : null,
-    perfume.noBox ? "Sem caixa" : null,
-    perfume.observation,
-    perfume.status,
-  ].filter(Boolean);
-  for (const c of chips) {
-    const chip = document.createElement("span");
-    chip.className = "spec-chip";
-    chip.textContent = c;
-    specs.appendChild(chip);
-  }
-  if (chips.length) body.appendChild(specs);
-
-  if (perfume.priceFormatted) {
-    const price = document.createElement("p");
-    price.className = "drawer-price";
-    price.textContent = perfume.priceFormatted;
-    const note = document.createElement("p");
-    note.className = "drawer-price-note";
-    note.textContent = "Valor para pagamento à vista (PIX e TED)";
-    body.append(price, note);
-  }
-
-  appendOlfactoryProfile(body, perfume);
-
-  body.appendChild(document.createElement("hr")).className = "drawer-divider";
-
-  const payLabel = document.createElement("p");
-  payLabel.className = "drawer-section-label";
-  payLabel.textContent = "Pagamento";
-  const payText = document.createElement("p");
-  payText.className = "drawer-text";
-  payText.textContent =
-    "PIX, TED ou cartão de crédito — à vista ou parcelado via Mercado Pago, NuvemShop e Infinity Pay, com taxas e juros da plataforma.";
-  body.append(payLabel, payText);
-
-  body.appendChild(document.createElement("hr")).className = "drawer-divider";
-
-  const shipLabel = document.createElement("p");
-  shipLabel.className = "drawer-section-label";
-  shipLabel.textContent = "Envio";
-  const shipText = document.createElement("p");
-  shipText.className = "drawer-text";
-  shipText.textContent =
-    "Envio para todo o Brasil com modalidades seguradas — Sedex, PAC, JadLog, Loggi e outras. Frete com seguro por conta do cliente.";
-  body.append(shipLabel, shipText);
-
-  const ctas = document.createElement("div");
-  ctas.className = "drawer-ctas";
-
-  const waBtn = document.createElement("a");
-  waBtn.className = "btn btn--solid";
-  waBtn.href = waUrl(productMessage(perfume));
-  waBtn.target = "_blank";
-  waBtn.rel = "noopener noreferrer";
-  waBtn.textContent = "Tenho interesse";
-
-  const simBtn = document.createElement("a");
-  simBtn.className = "btn btn--ghost";
-  simBtn.href = CONFIG.simulator.url;
-  simBtn.target = "_blank";
-  simBtn.rel = "noopener noreferrer";
-  simBtn.textContent = "Simular pagamento";
-
-  ctas.append(waBtn, simBtn);
-  body.appendChild(ctas);
-
-  drawer.hidden = false;
-  overlay.hidden = false;
-  requestAnimationFrame(() => {
-    drawer.classList.add("is-open");
-    overlay.classList.add("is-open");
-  });
-  document.body.classList.add("drawer-locked");
-  $("#drawer-close").focus();
-  drawer.scrollTop = 0;
-}
-
-function closeDrawer() {
-  const drawer = $("#drawer");
-  const overlay = $("#drawer-overlay");
-  if (drawer.hidden) return;
-  drawer.classList.remove("is-open");
-  overlay.classList.remove("is-open");
-  document.body.classList.remove("drawer-locked");
-  const done = () => {
-    drawer.hidden = true;
-    overlay.hidden = true;
-  };
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  reduced ? done() : setTimeout(done, 560);
-  lastFocused?.focus?.();
-}
-
-function initDrawer() {
-  $("#drawer-close").addEventListener("click", closeDrawer);
-  $("#drawer-overlay").addEventListener("click", closeDrawer);
-  addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeDrawer();
-    // foco contido no drawer enquanto aberto
-    if (e.key === "Tab" && !$("#drawer").hidden) {
-      const focusables = $("#drawer").querySelectorAll(
-        "button, a[href], [tabindex]:not([tabindex='-1'])"
-      );
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
+  if (location.hash === "#jornada-olfativa" && perfumes.length) journey.open(0);
 }
 
 /* ── Vídeos ───────────────────────────────────────────────── */
@@ -828,7 +603,11 @@ function initHeroParallax() {
 
 wireStaticLinks();
 initHeader();
-initDrawer();
+const journey = initJourney({
+  buildVisual, metaLine,
+  interestUrl: (p) => waUrl(productMessage(p)),
+  simulatorUrl: CONFIG.simulator.url,
+});
 initVideos();
 initCatalogTools();
 initHeroParallax();

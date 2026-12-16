@@ -26,6 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/journey.css" />
 
   <script type="application/ld+json">
   {
@@ -146,7 +147,14 @@
         </div>
       </div>
 
-      <p class="catalog-count" id="catalog-count" role="status" aria-live="polite"></p>
+      <div class="catalog-summary" id="jornada-olfativa">
+        <p class="catalog-count" id="catalog-count" role="status"></p>
+        <button id="start-journey" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2ZM20 2v5m-2.5-2.5h5"/></svg>
+          Explorar jornada olfativa
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
 
       <div class="catalog-grid" id="catalog-grid" aria-live="polite">
         <!-- skeletons enquanto carrega -->
@@ -291,14 +299,96 @@
     </div>
   </footer>
 
-  <!-- ══════════ DRAWER DE DETALHES ══════════ -->
-  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <button class="drawer-close" id="drawer-close" aria-label="Fechar detalhes">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </button>
-    <div class="drawer-body" id="drawer-body"><!-- preenchido via JS --></div>
-  </aside>
+  <template id="flacon">
+    <svg class="flacon" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <clipPath id="body-mask"><path/></clipPath>
+        <clipPath id="cap-mask"><path clip-rule="evenodd"/></clipPath>
+        <linearGradient id="metal">
+          <stop stop-color="#765439"/><stop offset=".27" stop-color="#fff1ba"/>
+          <stop offset=".58" stop-color="#c18f54"/><stop offset=".94" stop-color="#705035"/>
+          <stop offset="1" stop-color="#f2dbac"/>
+        </linearGradient>
+        <radialGradient id="haze">
+          <stop stop-color="#fff3dd" stop-opacity=".7"/><stop offset="1" stop-color="#ffdda0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="60" cy="103" rx="24" ry="2" fill="#090606" opacity=".8" style="filter:blur(1.8px)"/>
+      <image width="120" height="120" clip-path="url(#body-mask)"/>
+      <g class="pump">
+        <g class="valve" fill="url(#metal)">
+          <rect x="-4.8" y="-3" width="9.6" height="3.4" rx=".55"/>
+          <rect x="-1.2" y="-5" width="2.4" height="2"/>
+          <rect x="-3.6" y="-10.5" width="7.2" height="6" rx=".65"/>
+          <ellipse cx="2.4" cy="-7.6" rx=".65" ry=".8" fill="#251b11"/>
+        </g>
+        <g transform="translate(3 -7.6)">
+          <ellipse class="vapor" cx="17" cy="0" rx="20" ry="7" fill="url(#haze)"/>
+          <g class="mist" fill="#ffedc8"></g>
+        </g>
+      </g>
+      <g class="cap"><image width="120" height="120" clip-path="url(#cap-mask)"/></g>
+    </svg>
+  </template>
+  <dialog id="journey" aria-labelledby="journey-name">
+    <header class="journey-bar">
+      <span class="journey-heading">Jornada <em>olfativa</em></span>
+      <nav aria-label="Navegar pelas fragrâncias">
+        <button id="previous" aria-label="Perfume anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <span id="position"></span>
+        <button id="next" aria-label="Próximo perfume">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </nav>
+      <button id="journey-close" aria-label="Fechar detalhes" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </header>
+    <div class="journey-layout">
+      <div class="scene">
+        <div class="stage" aria-hidden="true">
+          <div id="bottle"></div>
+          <div id="aromas"></div>
+        </div>
+        <button id="spray" class="spray">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h10v10H4zM7 11V7h4v4M7 4h4v3M14 5h.1M17 3h.1M17 7h.1M21 1h.1M21 5h.1M21 9h.1"/></svg>
+          <span>Borrifar</span>
+        </button>
+      </div>
+      <div class="journey-info">
+        <div aria-live="polite" aria-atomic="true">
+          <p id="journey-brand"></p>
+          <h2 id="journey-name"></h2>
+          <p id="journey-specs"></p>
+        </div>
+        <div class="profile">
+          <div class="profile-head">
+            <p id="journey-family"></p>
+            <button id="playback"></button>
+          </div>
+          <div id="tiers"></div>
+          <p id="credit"></p>
+        </div>
+        <div class="purchase">
+          <p><span id="journey-price"></span>à vista · PIX ou TED</p>
+          <a id="interest" target="_blank" rel="noopener noreferrer">
+            Tenho interesse
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+          </a>
+        </div>
+        <div class="journey-links">
+          <a id="simulate" target="_blank" rel="noopener noreferrer">Simular pagamento</a>
+          <button aria-expanded="false" aria-controls="terms">Pagamento e envio</button>
+        </div>
+        <div id="terms" hidden>
+          <p>PIX, TED ou cartão de crédito à vista ou parcelado via Mercado Pago, NuvemShop e Infinity Pay, com taxas e juros da plataforma.</p>
+          <p>Envio para todo o Brasil por Sedex, PAC, JadLog, Loggi e outras modalidades. Frete com seguro por conta do cliente.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>
