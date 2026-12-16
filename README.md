@@ -1,7 +1,7 @@
 # João Gabriel Gomes — Landing Page de Perfumaria
 
-Boutique digital de perfumaria de nicho: catálogo a pronta entrega carregado
-da planilha do Google, curadoria de vídeos do canal, simulação de pagamento,
+Boutique digital de perfumaria de nicho com catálogo a pronta entrega carregado
+de `js/catalog.json`, curadoria de vídeos do canal, simulação de pagamento,
 informações de entrega e atendimento pelo WhatsApp — em uma única experiência.
 
 ## Como rodar
@@ -47,10 +47,14 @@ consulta o estoque numa transação somente leitura.
 index.html         — estrutura semântica de todas as seções
 css/styles.css     — design system (paleta mineral, Fraunces + Inter, reveals)
 js/config.js       — contatos, fontes de dados e links
-js/data.js         — camada de dados: planilha → modelo Perfume (+ cache + fallback)
+js/data.js         — junção dos itens em estoque com os perfis olfativos
 js/fragrances.js   — perfil olfativo e foto de cada fragrância
 js/videos.js       — curadoria editorial de vídeos (mantida manualmente)
-js/app.js          — renderização, busca, filtros, drawer, microinterações
+js/app.js          — renderização, busca, filtros e microinterações
+js/journey.js      — ficha interativa, navegação e evolução das notas
+css/journey.css    — layout responsivo da ficha e animações
+js/bottles.js      — contornos SVG do corpo e da tampa de cada frasco
+js/ingredients.js  — gravuras das notas olfativas
 assets/perfumes/   — fotos oficiais normalizadas (WebP 900×900)
 .claude/serve.mjs  — servidor estático de desenvolvimento
 ```
@@ -70,12 +74,9 @@ assets/perfumes/   — fotos oficiais normalizadas (WebP 900×900)
 
 ### Perfil olfativo e fotos
 
-A planilha traz preço e disponibilidade; a foto e a composição de cada
-fragrância vivem em [`js/fragrances.js`](js/fragrances.js), apuradas nos
-**sites oficiais das marcas** (o campo `source` de cada item registra a
-fonte, e ela aparece creditada no rodapé do painel de detalhes). A junção
-entre as duas fontes é feita por um slug de "marca + nome", o que mantém a
-planilha livre para mudar volumetria ou preço sem quebrar o vínculo.
+O catálogo traz preço e disponibilidade. O perfil, a fonte e o caminho da foto
+ficam em [`js/fragrances.js`](js/fragrances.js). O carregamento dá prioridade
+ao perfil específico da concentração e depois procura pelo slug de marca e nome.
 
 Regras que o arquivo segue, alinhadas ao briefing:
 
@@ -88,8 +89,18 @@ Regras que o arquivo segue, alinhadas ao briefing:
 
 **Para um perfume novo no estoque:** rode o sync, abra o site com o console
 aberto. Se faltar o perfil, o console informa exatamente qual chave criar
-em `fragrances.js`. As fotos ficam em `assets/perfumes/` como WebP 900×900
-(as originais das marcas somam 4,8 MB; normalizadas, 384 KB no total).
+em `fragrances.js`. As fotos ficam em `assets/perfumes/` como WebP 900×900.
+
+### Jornada olfativa
+
+Abra `/#jornada-olfativa` ou clique em um produto. Os gestos horizontais e
+as setas percorrem apenas os resultados da busca. Cada etapa destaca até
+quatro notas em torno do frasco e mantém a lista completa no painel. O tempo
+da animação é ilustrativo. Com movimento reduzido, as etapas são manuais.
+
+Para animar uma tampa, adicione em `js/bottles.js` o nome da foto sem extensão
+e os dois contornos em coordenadas de 120 × 120. Confira o encaixe se trocar
+a foto. Sem contornos, a ficha mostra a foto inteira. Kits exibem o conteúdo.
 
 ### Vídeos
 
@@ -109,7 +120,7 @@ YouTube Data API (a chave ficaria no servidor, nunca no frontend).
 
 ### Acessibilidade e performance
 
-HTML semântico, navegação por teclado (drawer com foco contido e Esc),
+HTML semântico, navegação por teclado (diálogo nativo com foco contido e Esc),
 `aria-live` nos resultados de busca, `prefers-reduced-motion` respeitado em
 todas as animações, imagens `loading="lazy"`, fontes com `display=swap`,
 zero dependências de JavaScript de terceiros.
