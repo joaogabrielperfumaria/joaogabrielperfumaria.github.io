@@ -381,7 +381,13 @@ async function initCatalog() {
   state.perfumes = perfumes;
   populateFilters();
   renderCatalog();
-  if (location.hash === "#jornada-olfativa" && perfumes.length) journey.open(0);
+  if (location.hash === "#jornada-olfativa" && perfumes.length) {
+    $("#journey").addEventListener("close", () => {
+      $("#jornada-olfativa").scrollIntoView({ behavior: "instant" });
+      $("#start-journey").focus({ preventScroll: true });
+    }, { once: true });
+    journey.open(0);
+  }
 }
 
 /* ── Vídeos ───────────────────────────────────────────────── */
