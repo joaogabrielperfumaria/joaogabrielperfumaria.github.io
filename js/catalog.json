@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T01:10:12.707Z",
+  "updatedAt": "2026-12-17T23:18:41.730Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -10,16 +10,6 @@
       "isTester": false,
       "noBox": false,
       "price": 2450
-    },
-    {
-      "id": "amouage-remain-100ml",
-      "slug": "amouage-remain",
-      "brand": "Amouage",
-      "name": "Remain",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 2350
     },
     {
       "id": "bdk-parfums-oud-abramad-100ml",
@@ -109,16 +99,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1390
-    },
-    {
-      "id": "cirque-du-soleil-l-eau-parfum-100ml",
-      "slug": "cirque-du-soleil-l-eau-parfum",
-      "brand": "Cirque du Soleil",
-      "name": "L'eau Parfum",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 980
     },
     {
       "id": "creed-royal-princess-oud-75ml",
@@ -799,16 +779,6 @@
       "price": 1590
     },
     {
-      "id": "thameen-opaline-50ml",
-      "slug": "thameen-opaline",
-      "brand": "Thameen",
-      "name": "Opaline",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1090
-    },
-    {
       "id": "unique-e-luxury-aphrodisiac-touch-100ml",
       "slug": "unique-e-luxury-aphrodisiac-touch",
       "brand": "Unique'E Luxury",
@@ -977,16 +947,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1050
-    },
-    {
-      "id": "xerjoff-erba-pura-100ml",
-      "slug": "xerjoff-erba-pura",
-      "brand": "Xerjoff",
-      "name": "Erba Pura",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 930
     },
     {
       "id": "xerjoff-fierezza-100ml",
