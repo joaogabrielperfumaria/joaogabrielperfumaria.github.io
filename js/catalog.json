@@ -178,7 +178,8 @@
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
-      "price": 1250
+      "price": 1250,
+      "status": "Lançamento"
     },
     {
       "id": "gritti-chantilly-edp-100ml",
@@ -289,7 +290,8 @@
       "volume": "90ml",
       "isTester": false,
       "noBox": false,
-      "price": 1820
+      "price": 1820,
+      "status": "Lançamento"
     },
     {
       "id": "kajal-homme-iii-100ml",
@@ -372,7 +374,8 @@
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
-      "price": 2250
+      "price": 2250,
+      "status": "Lançamento"
     },
     {
       "id": "mind-games-check-please-100ml",
@@ -422,7 +425,8 @@
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
-      "price": 2250
+      "price": 2250,
+      "status": "Lançamento"
     },
     {
       "id": "mind-games-queening-100ml",

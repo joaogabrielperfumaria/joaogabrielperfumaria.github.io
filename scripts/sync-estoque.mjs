@@ -122,6 +122,14 @@ const CONCENTRATIONS = [
 /** Marcas cujos itens disponíveis levam o selo "Lançamento"; as demais não têm selo. */
 const LANCAMENTO_MARCAS = new Set(["bortnikoff"]);
 
+/** Itens (pelo slug) que também levam o selo "Lançamento", independentemente da marca. */
+const LANCAMENTO_ITENS = new Set([
+  "goldfield-banks-sunset-hour-dark-peach",
+  "initio-oud-for-grace",
+  "mind-games-arabian-mate",
+  "mind-games-knight-s-tour",
+]);
+
 /** "Marcas" do estoque que não são perfumes (ex.: link de pagamento) e ficam fora do catálogo. */
 const IGNORAR_MARCAS = new Set(["cartao"]);
 
@@ -186,7 +194,9 @@ function parseProduct({ brand, name: rawName, price }) {
     isTester,
     noBox,
     price: Math.round(value * 100) / 100,
-    ...(LANCAMENTO_MARCAS.has(brand.trim().toLowerCase()) && { status: "Lançamento" }),
+    ...((LANCAMENTO_MARCAS.has(brand.trim().toLowerCase()) || LANCAMENTO_ITENS.has(slug)) && {
+      status: "Lançamento",
+    }),
   };
   return { item, warnings };
 }
