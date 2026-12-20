@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:10:10.487Z",
+  "updatedAt": "2026-12-20T13:42:52.928Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -567,16 +567,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1350
-    },
-    {
-      "id": "parfums-de-marly-althair-exclusif-125ml",
-      "slug": "parfums-de-marly-althair-exclusif",
-      "brand": "Parfums de Marly",
-      "name": "Althair Exclusif",
-      "volume": "125ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1920
     },
     {
       "id": "pernoire-amoral-extrait-50ml",
