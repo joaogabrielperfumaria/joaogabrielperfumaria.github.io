@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:09:57.917Z",
+  "updatedAt": "2026-12-20T01:10:10.487Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -139,16 +139,6 @@
       "isTester": false,
       "noBox": true,
       "price": 1750
-    },
-    {
-      "id": "goldfield-banks-ingenious-ginger-100ml",
-      "slug": "goldfield-banks-ingenious-ginger",
-      "brand": "Goldfield & Banks",
-      "name": "Ingenious Ginger",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1120
     },
     {
       "id": "goldfield-banks-sunset-hour-dark-peach-100ml",
