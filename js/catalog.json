@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T13:42:52.928Z",
+  "updatedAt": "2026-12-22T12:38:24.237Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -197,16 +197,6 @@
       "slug": "house-of-bo-cosmos",
       "brand": "House of BŌ",
       "name": "Cosmos",
-      "volume": "40ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1270
-    },
-    {
-      "id": "house-of-bo-el-sireno-40ml",
-      "slug": "house-of-bo-el-sireno",
-      "brand": "House of BŌ",
-      "name": "El Sireno",
       "volume": "40ml",
       "isTester": false,
       "noBox": false,
@@ -739,16 +729,6 @@
       "price": 1200
     },
     {
-      "id": "tauer-l-air-du-desert-marocain-noir-50ml",
-      "slug": "tauer-l-air-du-desert-marocain-noir",
-      "brand": "Tauer",
-      "name": "L'Air du Désert Marocain Noir",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1590
-    },
-    {
       "id": "unique-e-luxury-aphrodisiac-touch-100ml",
       "slug": "unique-e-luxury-aphrodisiac-touch",
       "brand": "Unique'E Luxury",
@@ -793,16 +773,6 @@
       "slug": "unique-e-luxury-hidden-accords",
       "brand": "Unique'E Luxury",
       "name": "Hidden Accords",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1050
-    },
-    {
-      "id": "unique-e-luxury-istanbul-100ml",
-      "slug": "unique-e-luxury-istanbul",
-      "brand": "Unique'E Luxury",
-      "name": "Istanbul",
       "volume": "100ml",
       "isTester": false,
       "noBox": false,
