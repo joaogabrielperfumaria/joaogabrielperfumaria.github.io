@@ -32,7 +32,7 @@
  *
  * Nenhum campo é inventado: só existe no modelo o que existe na fonte.
  */
-import { FRAGRANCES } from "./fragrances.js";
+import { FRAGRANCES } from "./fragrances.js?v=bo40";
 
 const CATALOG_URL = new URL("./catalog.json", import.meta.url);
 
@@ -55,11 +55,15 @@ export function toPerfume(item) {
     );
   }
   const fullName = [item.brand, item.name, item.volume].filter(Boolean).join(" ");
+  // A mesma fragrância pode ter um frasco diferente conforme o volume.
+  const { imagesByVolume, ...details } = profile ?? {};
+  const photo = imagesByVolume?.[item.volume];
+  if (photo) details.image = photo;
   return {
     ...item,
     fullName,
     priceFormatted: brl.format(item.price),
-    ...profile,
+    ...details,
   };
 }
 

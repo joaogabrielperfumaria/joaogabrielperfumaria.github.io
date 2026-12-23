@@ -80,6 +80,10 @@ assets/perfumes/   — fotos oficiais normalizadas (WebP 900×900)
 O catálogo traz preço e disponibilidade. O perfil, a fonte e o caminho da foto
 ficam em [`js/fragrances.js`](js/fragrances.js). O carregamento dá prioridade
 ao perfil específico da concentração e depois procura pelo slug de marca e nome.
+Quando a embalagem depende do volume, mantenha a foto padrão em `image` e
+cadastre as exceções em `imagesByVolume` no mesmo perfil, usando o volume
+do catálogo como chave. Os frascos de 40 ml de Oro Verde e Infinitoud usam
+as fotos enviadas pelo João, cada uma com seu próprio contorno e iluminação.
 
 Regras que o arquivo segue, alinhadas ao briefing:
 

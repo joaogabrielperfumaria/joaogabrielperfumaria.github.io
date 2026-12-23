@@ -24,6 +24,9 @@ const hind = [9, 31, 110, 25,
   "M50 30H70V37L84 42Q85 66 79 110H41Q35 66 36 42L50 37Z"];
 const house = [9, 42, 109, 22,
   "M38.5 42V32C39 2 81 2 81.5 32V42Z","M53 41H67V46H81.5V106Q81 110 60 109Q39 110 38.5 106V46H53Z"];
+// As fotos de 40 ml já têm fundo transparente. Separe só a tampa e o gargalo.
+const house40 = (top, seam, bottom, half) => [top, seam, bottom, half,
+  `M0 0H120V${seam}H0Z`, `M54 ${seam - .15}H67V57.5H120V120H0V57.5H54Z`];
 const loumari = [9.5, 30, 104, 21,
   "M50 30C50 25 44 28 44.5 17C44.5 7 75.5 7 75.5 17C76 28 70 25 70 30Z",
   "M50 30H70V33C71 38 81 39 81 52V98Q81 104 76 104H44Q39 104 39 98V52C39 39 49 38 50 33Z"];
@@ -43,6 +46,8 @@ const shapes = {
   "chantilly": [36,52,96,9,"M52 36H69V52H52Z","M53 52H68V55H69V96H52V55H53Z"],
   "hind-al-oud-alifi": hind, "hind-al-oud-patchouli": hind, "hind-al-oud-pink-musk": hind,
   "house-of-bo-cosmos": house, "house-of-bo-el-sireno": house, "house-of-bo-infinitoud": house, "house-of-bo-oro-verde": house,
+  "house-of-bo-infinitoud-40ml": house40(27.5, 56.04, 92.8, 25.7),
+  "house-of-bo-oro-verde-40ml": house40(26.5, 56.12, 92.8, 26.2),
   "house-of-sillage-love-is-in-the-air": [13,58,106,48,"M13 55C21 0 99 0 107 55Q60 61 13 55Z","M14 55Q60 61 106 55Q94 82 92 104Q60 109 28 104Q26 82 14 55Z"],
   "kajal-homme-iii": [10,24,109,28,"M33 13Q60 8 87 13V23H33Z","M47 23H73V34H78Q84.5 34 84.5 41V102Q84 109 77 109H43Q35.5 109 35.5 102V41Q35.5 34 42 34H47Z"],
   "kilian-angel-s-share-paradis": [9,49,110,39,"M21 49V12Q60 7 99 12V49Z","M21 49H99L98 108Q60 113 22 108Z"],

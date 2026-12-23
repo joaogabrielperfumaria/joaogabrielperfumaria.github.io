@@ -4,10 +4,10 @@
  * via textContent / createElement — nunca innerHTML com dados externos.
  */
 import { CONFIG } from "./config.js";
-import { loadCatalog, loadDesapegos } from "./data.js";
+import { loadCatalog, loadDesapegos } from "./data.js?v=bo40";
 import { FEATURED_VIDEOS } from "./videos.js?v=galeria";
-import { initJourney } from "./journey.js?v=az";
-import { alcove, renderShowcase } from "./showcase.js?v=az";
+import { initJourney } from "./journey.js?v=bo40";
+import { alcove, renderShowcase } from "./showcase.js?v=bo40";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 

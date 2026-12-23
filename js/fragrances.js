@@ -1472,6 +1472,7 @@ export const FRAGRANCES = {
   },
   "house-of-bo-infinitoud": {
     image: "assets/perfumes/house-of-bo-infinitoud.webp",
+    imagesByVolume: { "40ml": "assets/perfumes/house-of-bo-infinitoud-40ml.webp" },
     family: "Amadeirado Terroso",
     perfumer: "Carlos Benaïm",
     source: "houseofbo.co",
@@ -1483,6 +1484,7 @@ export const FRAGRANCES = {
   },
   "house-of-bo-oro-verde": {
     image: "assets/perfumes/house-of-bo-oro-verde.webp",
+    imagesByVolume: { "40ml": "assets/perfumes/house-of-bo-oro-verde-40ml.webp" },
     family: "Âmbar Verde",
     perfumer: "Adriana Medina",
     source: "houseofbo.co",

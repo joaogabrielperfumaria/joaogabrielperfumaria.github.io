@@ -1,4 +1,4 @@
-import { bottleShape } from "./bottles.js";
+import { bottleShape } from "./bottles.js?v=bo40";
 import { stillShape } from "./still-shapes.js";
 
 // Luz sobre a pedra, nunca sobre o vidro, a tampa ou o rótulo.
@@ -10,7 +10,8 @@ const lighting = new Map([
   ["balade-sauvage", 4], ["purple-oud", -67], ["goldfield-banks-sunset-hour-dark-peach", -15],
   ["chantilly", 5], ["hind-al-oud-alifi", 28], ["hind-al-oud-patchouli", 10],
   ["hind-al-oud-pink-musk", -43], ["house-of-bo-cosmos", 8], ["house-of-bo-infinitoud", 2],
-  ["house-of-bo-oro-verde", 60], ["initio-oud-for-grace", 12], ["kajal-homme-iii", -16],
+  ["house-of-bo-infinitoud-40ml", 2], ["house-of-bo-oro-verde", 60], ["house-of-bo-oro-verde-40ml", 60],
+  ["initio-oud-for-grace", 12], ["kajal-homme-iii", -16],
   ["kilian-angel-s-share-paradis", 0], ["pink-milk", -77], ["summer-hammer", -17],
   ["loumari-maydan", 93], ["loumari-noble-cavale", 180], ["loumari-saja", -55],
   ["mind-games-arabian-mate", -8], ["mind-games-check-please", 152], ["checkmate", 174],
@@ -95,7 +96,10 @@ export function renderShowcase(items, open, fallback) {
       button.setAttribute("aria-haspopup", "dialog");
       const name = document.createElement("span");
       name.className = "label-name";
-      name.textContent = p.name;
+      const multipleSizes = p.volume && items.some(other =>
+        other.slug === p.slug && other.volume && other.volume !== p.volume
+      );
+      name.textContent = multipleSizes ? `${p.name} · ${p.volume.replace(/ml$/, " ml")}` : p.name;
       const brand = document.createElement("span");
       brand.className = "label-brand";
       brand.textContent = p.brand;
