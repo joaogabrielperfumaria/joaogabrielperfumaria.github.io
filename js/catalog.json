@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:38:24.237Z",
+  "updatedAt": "2026-12-23T01:09:14.275Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -231,16 +231,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1250
-    },
-    {
-      "id": "house-of-sillage-love-is-in-the-air-75ml",
-      "slug": "house-of-sillage-love-is-in-the-air",
-      "brand": "House Of Sillage",
-      "name": "Love Is In The Air",
-      "volume": "75ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1550
     },
     {
       "id": "initio-oud-for-grace-90ml",
@@ -667,16 +657,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1350
-    },
-    {
-      "id": "regalien-hammam-80ml",
-      "slug": "regalien-hammam",
-      "brand": "Regalien",
-      "name": "Hammam",
-      "volume": "80ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 1250
     },
     {
       "id": "rosendo-mateu-5-100ml-tester",
