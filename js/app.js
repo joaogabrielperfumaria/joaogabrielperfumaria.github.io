@@ -5,8 +5,9 @@
  */
 import { CONFIG } from "./config.js";
 import { loadCatalog, loadDesapegos } from "./data.js";
-import { FEATURED_VIDEOS } from "./videos.js";
-import { initJourney } from "./journey.js";
+import { FEATURED_VIDEOS } from "./videos.js?v=galeria";
+import { initJourney } from "./journey.js?v=galeria";
+import { alcove, byHouse, renderShowcase } from "./showcase.js?v=galeria";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -32,7 +33,7 @@ function wireStaticLinks() {
   $("#shipping-cta").href = waUrl(
     "Olá! Gostaria de consultar as opções de envio disponíveis."
   );
-  $("#channel-link").href = CONFIG.youtube.channelUrl;
+  $("#channel-link").href = CONFIG.youtube.channelUrl + "/shorts";
   $("#footer-youtube").href = CONFIG.youtube.channelUrl;
   $("#simulator-link").href = CONFIG.simulator.url;
 }
@@ -58,7 +59,7 @@ function initHeader() {
     menu.classList.toggle("is-open", !open);
   });
   menu.addEventListener("click", (e) => {
-    if (e.target.matches("a")) closeMenu();
+    if (e.target.closest("a")) closeMenu();
   });
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeMenu();
@@ -91,67 +92,19 @@ function observeReveals(root = document) {
   });
 }
 
-/* ── Visual editorial por perfume ─────────────────────────── */
-
-/** Gradiente mineral determinístico por marca — discreto, nunca chamativo. */
-const BRAND_TONES = [
-  ["#ece5d8", "#dfd4bf"], // areia
-  ["#e9e4dd", "#d8d0c4"], // pedra
-  ["#eae3d9", "#d9c9b2"], // âmbar claro
-  ["#e6e4e0", "#d2cfc9"], // grafite claro
-  ["#ece7dc", "#ddd2bd"], // marfim
-  ["#e8e2da", "#d5c8b8"], // castanho suave
-];
-
-function toneFor(text) {
-  let h = 0;
-  for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 997;
-  return BRAND_TONES[h % BRAND_TONES.length];
-}
-
-/**
- * Visual do perfume: a foto oficial quando existe; caso contrário, um
- * fundo mineral com a inicial da marca (nunca uma imagem de outro produto).
- */
-function buildVisual(perfume, className, { eager = false } = {}) {
-  const visual = document.createElement("div");
-  visual.className = className;
-
+// Para fotos futuras sem contorno, mantenha a imagem inteira.
+function buildVisual(perfume) {
+  const visual = document.createElement("span");
+  visual.className = "still";
+  const initial = () => { visual.textContent = (perfume.brand || perfume.name).charAt(0); };
   if (perfume.image) {
-    const img = document.createElement("img");
-    img.className = "perfume-photo";
+    const img = new Image(900, 900);
+    img.alt = perfume.fullName;
     img.src = perfume.image;
-    img.alt = `${perfume.brand} ${perfume.name}`;
-    img.loading = eager ? "eager" : "lazy";
-    img.decoding = "async";
-    img.width = 900;
-    img.height = 900;
-    // Se a foto falhar, cai para o fundo mineral em vez de deixar um vazio.
-    img.addEventListener("error", () => {
-      img.remove();
-      visual.appendChild(buildInitial(perfume));
-      applyTone(visual, perfume);
-    });
-    visual.appendChild(img);
-    return visual;
-  }
-
-  applyTone(visual, perfume);
-  visual.appendChild(buildInitial(perfume));
+    img.addEventListener("error", initial);
+    visual.append(img);
+  } else initial();
   return visual;
-}
-
-function applyTone(visual, perfume) {
-  const [a, b] = toneFor(perfume.brand || perfume.name);
-  visual.style.background = `linear-gradient(150deg, ${a}, ${b})`;
-}
-
-function buildInitial(perfume) {
-  const initial = document.createElement("span");
-  initial.className = "perfume-initial";
-  initial.setAttribute("aria-hidden", "true");
-  initial.textContent = (perfume.brand || perfume.name).charAt(0).toUpperCase();
-  return initial;
 }
 
 /* ── Catálogo ─────────────────────────────────────────────── */
@@ -162,6 +115,7 @@ const state = {
   brand: "",
   family: "",
   price: "",
+  sort: "",
 };
 
 function metaLine(p) {
@@ -173,15 +127,9 @@ function metaLine(p) {
 function buildCard(perfume, index) {
   const card = document.createElement("button");
   card.type = "button";
-  card.className = "perfume-card reveal";
-  card.style.setProperty("--reveal-delay", `${Math.min(index % 6, 4) * 0.06}s`);
-  card.setAttribute(
-    "aria-label",
-    `Ver detalhes de ${perfume.fullName}`
-  );
-
-  // As primeiras imagens carregam de imediato; o resto sob demanda.
-  const visual = buildVisual(perfume, "perfume-visual", { eager: index < 4 });
+  card.className = "perfume-card";
+  card.setAttribute("aria-label", `Ver detalhes de ${perfume.fullName}, ${perfume.priceFormatted} à vista`);
+  const visual = alcove(perfume, "catalog-" + index, () => buildVisual(perfume));
   if (perfume.status) {
     const badge = document.createElement("span");
     badge.className = "perfume-status";
@@ -190,7 +138,7 @@ function buildCard(perfume, index) {
   }
   card.appendChild(visual);
 
-  const info = document.createElement("div");
+  const info = document.createElement("span");
   info.className = "perfume-info";
 
   const brand = document.createElement("span");
@@ -203,23 +151,14 @@ function buildCard(perfume, index) {
 
   const meta = document.createElement("span");
   meta.className = "perfume-meta";
-  meta.textContent = metaLine(perfume);
-
+  meta.textContent = [metaLine(perfume), perfume.family, perfume.contents ? "Kit" : ""].filter(Boolean).join(" · ");
   info.append(brand, name, meta);
-
-  // Resumo olfativo: só aparece quando a marca divulga a família.
-  if (perfume.family) {
-    const family = document.createElement("span");
-    family.className = "perfume-family";
-    family.textContent = perfume.family;
-    info.appendChild(family);
-  }
 
   const price = document.createElement("span");
   price.className = "perfume-price";
   price.textContent = perfume.priceFormatted ?? "";
   const priceNote = document.createElement("small");
-  priceNote.textContent = "à vista · PIX ou TED";
+  priceNote.textContent = " à vista";
   price.appendChild(priceNote);
 
   info.appendChild(price);
@@ -244,9 +183,13 @@ function renderSkeletons(grid, count = 8) {
   }
 }
 
+function normalizeSearch(text) {
+  return text.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
+
 function applyFilters() {
-  const q = state.query.trim().toLowerCase();
-  return state.perfumes.filter((p) => {
+  const q = normalizeSearch(state.query);
+  const results = state.perfumes.filter((p) => {
     if (q) {
       // A busca alcança também família olfativa e notas da pirâmide.
       const notes = p.notes
@@ -259,43 +202,70 @@ function applyFilters() {
         p.volume,
         p.family,
         ...notes,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(q)) return false;
+        ...(p.contents ?? []),
+      ].filter(Boolean).join(" ");
+      if (!normalizeSearch(haystack).includes(q)) return false;
     }
     if (state.brand && p.brand !== state.brand) return false;
     if (state.family && p.family !== state.family) return false;
     if (state.price) {
       const [min, max] = state.price.split("-").map(Number);
-      if (p.price === undefined || p.price < min || p.price >= max) return false;
+      if (p.price === undefined || (min && p.price <= min) || p.price > max) return false;
     }
     return true;
   });
+  if (state.sort === "asc") results.sort((a, b) => a.price - b.price);
+  if (state.sort === "desc") results.sort((a, b) => b.price - a.price);
+  if (["name", "brand"].includes(state.sort)) {
+    results.sort((a, b) => a[state.sort].localeCompare(b[state.sort], "pt-BR"));
+  }
+  return results;
 }
 
+// A busca e a jornada percorrem a seleção inteira. Só as fotos visíveis
+// e as solicitadas em "Ver mais" entram no DOM.
 function renderCatalog() {
   const grid = $("#catalog-grid");
   const empty = $("#catalog-empty");
   const count = $("#catalog-count");
   const results = applyFilters();
   journey.setResults(results);
+  const summary = $(".catalog-summary");
+  if (grid.querySelector(".perfume-card") && summary.getBoundingClientRect().top < 0) {
+    summary.scrollIntoView({ behavior: "instant", block: "start" });
+  }
 
-  grid.replaceChildren(...results.map((p, i) => buildCard(p, i)));
-  observeReveals(grid);
+  grid.replaceChildren();
+  const groupSize = 12;
+  const more = $("#load-more");
+  const all = $("#show-all");
+  function append(count, focus = false) {
+    const start = grid.childElementCount;
+    const batch = results.slice(start, start + count);
+    grid.append(...batch.map((p, i) => buildCard(p, start + i)));
+    const shown = grid.childElementCount;
+    $("#showing").textContent = `${shown} de ${results.length}`;
+    $("#browse").hidden = shown === results.length;
+    all.hidden = results.length - shown <= groupSize;
+    if (focus && batch.length) {
+      const first = grid.children[start];
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: "start" });
+    }
+  }
+  more.onclick = () => append(groupSize, true);
+  all.onclick = () => append(results.length, true);
+  append(groupSize);
 
   const filtering = state.query || state.brand || state.family || state.price;
   empty.hidden = results.length > 0;
   grid.hidden = results.length === 0;
-  $("#filter-clear").hidden = !filtering;
+  $("#filter-clear").hidden = !filtering && !state.sort;
+  const n = [state.brand, state.family, state.price, state.sort].filter(Boolean).length;
+  $("#toggle-filters span").textContent = n || "";
 
   count.textContent =
-    results.length === 0
-      ? ""
-      : filtering
-        ? `${results.length} de ${state.perfumes.length} fragrâncias`
-        : `${state.perfumes.length} fragrâncias a pronta entrega`;
+    filtering ? `${results.length} de ${state.perfumes.length}` : `${state.perfumes.length} disponíveis`;
 }
 
 function initCatalogTools() {
@@ -303,6 +273,14 @@ function initCatalogTools() {
   const brandSel = $("#filter-brand");
   const familySel = $("#filter-family");
   const priceSel = $("#filter-price");
+  const sort = $("#sort");
+  const toggle = $("#toggle-filters");
+  const collapse = () => toggle.setAttribute("aria-expanded", "false");
+  toggle.onclick = () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  $("#filters").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { collapse(); toggle.focus(); }
+  });
+  sort.onchange = () => { state.sort = sort.value; renderCatalog(); };
 
   let debounce;
   search.addEventListener("input", () => {
@@ -327,7 +305,10 @@ function initCatalogTools() {
   });
 
   const clear = () => {
-    state.query = state.brand = state.family = state.price = "";
+    clearTimeout(debounce);
+    state.query = state.brand = state.family = state.price = state.sort = "";
+    sort.value = "";
+    collapse();
     search.value = "";
     brandSel.value = "";
     familySel.value = "";
@@ -369,6 +350,7 @@ async function initCatalog() {
   try {
     ({ perfumes } = await loadCatalog());
   } catch (err) {
+    $("#showcase").hidden = true;
     console.error("Catálogo indisponível.", err);
     grid.replaceChildren();
     const msg = document.createElement("p");
@@ -378,9 +360,10 @@ async function initCatalog() {
     grid.append(msg);
     return;
   }
-  state.perfumes = perfumes;
+  state.perfumes = byHouse(perfumes);
   populateFilters();
   renderCatalog();
+  renderShowcase(state.perfumes, journey.open, buildVisual);
   if (location.hash === "#jornada-olfativa" && perfumes.length) {
     $("#journey").addEventListener("close", () => {
       $("#jornada-olfativa").scrollIntoView({ behavior: "instant" });
@@ -394,47 +377,38 @@ async function initCatalog() {
 
 function initVideos() {
   const grid = $("#videos-grid");
-  FEATURED_VIDEOS.forEach((video, i) => {
+  FEATURED_VIDEOS.forEach((video) => {
     // aceita somente IDs válidos do YouTube — proteção contra dados malformados
     if (!/^[\w-]{11}$/.test(video.id)) return;
 
     const card = document.createElement("a");
-    card.className = "video-card reveal";
-    card.style.setProperty("--reveal-delay", `${(i % 3) * 0.08}s`);
-    card.href = `https://www.youtube.com/watch?v=${video.id}`;
+    card.className = "video-card";
+    card.href = `https://www.youtube.com/shorts/${video.id}`;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
 
     const thumb = document.createElement("div");
     thumb.className = "video-thumb";
     const img = document.createElement("img");
-    img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+    const base = `https://i.ytimg.com/vi/${video.id}/`;
+    img.addEventListener("error", () => { img.src = base + "mqdefault.jpg"; }, { once: true });
+    img.src = base + "hq720.jpg";
     img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    img.width = 480;
-    img.height = 270;
+    img.width = 405;
+    img.height = 720;
     const play = document.createElement("span");
     play.className = "video-play";
     play.setAttribute("aria-hidden", "true");
     play.innerHTML =
-      '<svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="#17161a"/></svg>';
+      '<svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="#fff"/></svg>';
     thumb.append(img, play);
 
-    const info = document.createElement("div");
-    info.className = "video-info";
-    const cat = document.createElement("span");
-    cat.className = "video-category";
-    cat.textContent = video.category;
     const title = document.createElement("h3");
     title.className = "video-title";
     title.textContent = video.title;
-    const desc = document.createElement("p");
-    desc.className = "video-desc";
-    desc.textContent = video.description;
-    info.append(cat, title, desc);
-
-    card.append(thumb, info);
+    card.append(thumb, title);
     grid.appendChild(card);
   });
 }
@@ -475,12 +449,12 @@ function desapegoRow(item) {
 
 function renderDesapegos() {
   const list = $("#desapegos-list");
-  const q = desapegos.query.trim().toLowerCase();
+  const q = normalizeSearch(desapegos.query);
   const inTab = desapegos.items.filter((i) => i.category === desapegos.tab);
   const results = inTab.filter(
     (i) =>
       (!desapegos.brand || i.brand === desapegos.brand) &&
-      (!q || `${i.brand} ${i.name} ${i.concentration ?? ""}`.toLowerCase().includes(q))
+      (!q || normalizeSearch(`${i.brand} ${i.name} ${i.concentration ?? ""}`).includes(q))
   );
 
   const groups = new Map();
@@ -493,11 +467,14 @@ function renderDesapegos() {
 
   list.replaceChildren(
     ...[...groups].map(([brand, items]) => {
-      const group = document.createElement("section");
+      const group = document.createElement("details");
+      group.open = !!(q || desapegos.brand);
       group.className = "desapego-group";
-      const title = document.createElement("h3");
-      title.className = "perfume-brand desapego-brand";
-      title.textContent = brand;
+      const title = document.createElement("summary");
+      title.className = "desapego-brand";
+      const amount = document.createElement("span");
+      amount.textContent = items.length;
+      title.append(brand, amount);
       const ul = document.createElement("ul");
       ul.append(...items.map(desapegoRow));
       group.append(title, ul);
@@ -522,7 +499,7 @@ function fillDesapegoBrands() {
   const brands = [
     ...new Set(desapegos.items.filter((i) => i.category === desapegos.tab).map((i) => i.brand)),
   ].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  sel.replaceChildren(new Option("Todas", ""), ...brands.map((b) => new Option(b, b)));
+  sel.replaceChildren(new Option("Marca", ""), ...brands.map((b) => new Option(b, b)));
 }
 
 async function initDesapegos() {
@@ -579,32 +556,6 @@ async function initDesapegos() {
   renderDesapegos();
 }
 
-/* ── Parallax sutil no hero ───────────────────────────────── */
-
-function initHeroParallax() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const content = $(".hero-content");
-  const glows = document.querySelectorAll(".hero-glow");
-  let ticking = false;
-  addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = Math.min(scrollY, innerHeight);
-        content.style.transform = `translateY(${y * 0.18}px)`;
-        content.style.opacity = String(Math.max(0, 1 - y / (innerHeight * 0.85)));
-        glows.forEach((g, i) => {
-          g.style.translate = `0 ${y * (i ? 0.06 : 0.1)}px`;
-        });
-        ticking = false;
-      });
-    },
-    { passive: true }
-  );
-}
-
 /* ── Bootstrap ────────────────────────────────────────────── */
 
 wireStaticLinks();
@@ -616,7 +567,20 @@ const journey = initJourney({
 });
 initVideos();
 initCatalogTools();
-initHeroParallax();
 observeReveals();
-initCatalog();
-initDesapegos();
+// As duas listas empurram as seções abaixo quando substituem os espaços
+// reservados. Reposicione a âncora de entrada só se a pessoa não navegou.
+const initialAnchor = location.hash.slice(1);
+const listsReady = Promise.all([initCatalog(), initDesapegos()]);
+if (["catalogo", "curso", "desapegos", "videos", "pagamento", "entrega", "contato"].includes(initialAnchor)) {
+  const interaction = new AbortController();
+  for (const event of ["pointerdown", "wheel", "keydown", "hashchange"]) {
+    addEventListener(event, () => interaction.abort(), { once: true, signal: interaction.signal });
+  }
+  listsReady.then(async () => {
+    await document.fonts.ready;
+    if (interaction.signal.aborted) return;
+    interaction.abort();
+    document.getElementById(initialAnchor).scrollIntoView({ behavior: "instant" });
+  });
+}

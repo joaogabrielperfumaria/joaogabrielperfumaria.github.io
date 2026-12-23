@@ -1,4 +1,6 @@
+import { impressionFor } from "./impressions.js";
 import { ingredientIcon } from "./ingredients.js";
+import { displayPhoto, lightFor } from "./showcase.js?v=galeria";
 import { bottleShape } from "./bottles.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -10,13 +12,6 @@ function phases(p) {
   if (p.mainNotes?.length) return [["Notas principais", p.mainNotes]];
   return [["Saída", p.notes?.top], ["Coração", p.notes?.heart], ["Fundo", p.notes?.base]]
     .filter(([, notes]) => notes?.length);
-}
-
-function palette(family = "") {
-  if (/marinho|aquático/i.test(family)) return "mar";
-  if (/floral|frutado/i.test(family)) return "rosa";
-  if (/cítrico|verde|aromático/i.test(family)) return "folha";
-  return "âmbar";
 }
 
 // A escala normaliza as fotos sem esticar o frasco. A válvula é ilustrativa.
@@ -117,9 +112,10 @@ export function initJourney({ buildVisual, metaLine, interestUrl, simulatorUrl }
     tiers = phases(p);
     const kit = !!p.contents?.length;
     const shape = bottleShape(p.image);
-    dialog.dataset.palette = palette(p.family);
-    const fallback = () => buildVisual(p, kit ? "still kit" : "still", { eager: true });
-    $("#bottle").replaceChildren(shape ? flacon(p, shape, fallback) : fallback());
+    dialog.style.setProperty("--light", lightFor(p));
+    const fallback = () => buildVisual(p);
+    const photo = shape ? flacon(p, shape, fallback) : displayPhoto(p, "journey-still", svg => svg.replaceWith(fallback()));
+    $("#bottle").replaceChildren(photo || fallback());
     stage.classList.toggle("wide", !!shape && shape[3] / (shape[2] - shape[0]) > .31);
     $("#position").textContent = `${String(index + 1).padStart(2, "0")} / ${items.length}`;
     $("#previous").disabled = $("#next").disabled = items.length < 2;
@@ -128,6 +124,13 @@ export function initJourney({ buildVisual, metaLine, interestUrl, simulatorUrl }
     $("#journey-specs").textContent = [metaLine(p), p.status].filter(Boolean).join(" · ");
     $("#journey-price").textContent = p.priceFormatted;
     $("#interest").href = interestUrl(p);
+    $("#interest span").textContent = kit ? "Quero esse kit" : "Quero esse perfume";
+    $("#interest").setAttribute("aria-label", $("#interest span").textContent + " · Falar pelo WhatsApp");
+    const impression = impressionFor(p);
+    $("#impression").hidden = !impression;
+    $("#impression h3").textContent = kit ? "O prazer de escolher" : "Na sua pele";
+    $("#impression p").textContent = impression || "";
+    $(".profile").hidden = !tiers.length && !p.family && !p.perfumer && !p.source;
     $("#journey-family").textContent = p.family || (tiers.length && !kit ? "Perfil olfativo" : "");
     $("#credit").textContent = [
       p.perfumer && `Perfumista: ${p.perfumer}`,
@@ -171,8 +174,8 @@ export function initJourney({ buildVisual, metaLine, interestUrl, simulatorUrl }
     render(step);
   }
 
-  function open(i) {
-    items = results;
+  function open(i, selection = results) {
+    items = selection;
     index = i;
     dialog.showModal();
     render();

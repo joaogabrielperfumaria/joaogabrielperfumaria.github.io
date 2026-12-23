@@ -4,29 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>João Gabriel Gomes — Perfumaria além do óbvio</title>
-  <meta name="description" content="Perfumaria de nicho: fragrâncias selecionadas a pronta entrega, conteúdo especializado e atendimento pessoal. Uma experiência de alta perfumaria." />
+  <meta name="description" content="Perfumes de nicho para pronta entrega. Veja os preços e as notas de cada perfume e fale com João Gabriel pelo WhatsApp." />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="João Gabriel Gomes — Perfumaria além do óbvio" />
-  <meta property="og:description" content="Perfumaria de nicho: fragrâncias selecionadas, conteúdo e atendimento pessoal em uma única experiência." />
+  <meta property="og:description" content="Perfumes de nicho para pronta entrega, resenhas e atendimento direto com João Gabriel." />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="João Gabriel Gomes" />
   <meta property="og:url" content="https://www.joaogabrielperfumaria.com.br/" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="João Gabriel Gomes — Perfumaria além do óbvio" />
-  <meta name="twitter:description" content="Perfumaria de nicho: fragrâncias selecionadas, conteúdo e atendimento pessoal." />
+  <meta name="twitter:description" content="Perfumes de nicho para pronta entrega, resenhas e atendimento direto com João Gabriel." />
   <link rel="canonical" href="https://www.joaogabrielperfumaria.com.br/" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317161a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23e9e2d6' text-anchor='middle'%3EJG%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=jornada" />
-  <link rel="stylesheet" href="css/journey.css" />
+  <link rel="preload" href="assets/nicho.webp" as="image" />
+  <link rel="stylesheet" href="css/styles.css?v=galeria" />
+  <link rel="stylesheet" href="css/journey.css?v=galeria" />
 
   <script type="application/ld+json">
   {
@@ -37,7 +38,7 @@
   }
   </script>
 </head>
-<body>
+<body class="boutique">
   <a class="skip-link" href="#catalogo">Ir para o catálogo</a>
 
   <header class="site-header" id="site-header">
@@ -47,117 +48,110 @@
         <span></span><span></span>
       </button>
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="#inicio">Início</a></li>
         <li><a href="#catalogo">Perfumes</a></li>
         <li><a href="#desapegos">Desapegos</a></li>
         <li><a href="#videos">Vídeos</a></li>
         <li><a href="#pagamento">Pagamento</a></li>
         <li><a href="#entrega">Entrega</a></li>
-        <li><a href="#contato">Contato</a></li>
-        <li><a class="nav-curso" href="como-ganhar-dinheiro-vendendo-amostra-de-perfume/">Curso</a></li>
+        <li><a class="nav-curso" href="como-ganhar-dinheiro-vendendo-amostra-de-perfume/">Curso de decants</a></li>
+        <li><a class="nav-contact" href="#contato">Fale comigo <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   </header>
 
   <main id="inicio">
 
-    <!-- ══════════ HERO ══════════ -->
-    <section class="hero" aria-label="Apresentação">
-      <div class="hero-scene" aria-hidden="true">
-        <div class="hero-glow hero-glow--amber"></div>
-        <div class="hero-glow hero-glow--stone"></div>
-        <div class="hero-grain"></div>
-      </div>
+    <section class="hero" aria-label="Fragrâncias em destaque">
+      <div id="showcase" role="group" aria-label="Escolha um frasco para ver notas e preço"></div>
+      <template id="display-photo">
+        <svg aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+          <defs><clipPath><path clip-rule="evenodd"/><path/></clipPath></defs>
+          <image width="120" height="120"/>
+          <use opacity=".35"/>
+        </svg>
+      </template>
       <div class="hero-content">
-        <a class="hero-curso reveal" href="como-ganhar-dinheiro-vendendo-amostra-de-perfume/"><span>Novo</span> Curso: como ganhar dinheiro vendendo amostra de perfume →</a>
-        <p class="hero-eyebrow reveal">Alta perfumaria</p>
-        <h1 class="hero-title reveal">Perfumaria além<br /><em>do óbvio.</em></h1>
-        <p class="hero-sub reveal">Perfumaria de nicho, conteúdo e acesso a fragrâncias selecionadas em uma única experiência.</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn--solid" href="#catalogo">Explorar fragrâncias</a>
-          <a class="btn btn--ghost" href="#videos">Conhecer o canal</a>
+        <div>
+          <p class="hero-eyebrow">Alta perfumaria <span>·</span> Pronta entrega</p>
+          <h1 class="hero-title">Perfumaria além <em>do óbvio.</em></h1>
         </div>
-      </div>
-      <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
-    </section>
-
-    <!-- ══════════ CURSO ══════════ -->
-    <section class="promo-curso" id="curso" aria-label="Curso Como ganhar dinheiro vendendo amostra de perfume">
-      <div class="promo-curso-inner">
-        <div class="promo-curso-texto reveal">
-          <p class="promo-curso-tag">Novo · Curso online</p>
-          <h2 class="promo-curso-titulo">Vende decants? <span>Pare de vender no achismo.</span></h2>
-          <p class="promo-curso-sub">Como ganhar dinheiro vendendo amostra de perfume: o que comprar, quanto cobrar, quando repor e como montar splits sabendo, antes de comprar, quanto você pode perder. Do outro lado do balcão desde 2020.</p>
-          <ul class="promo-curso-itens">
-            <li>Preço mínimo de cada tamanho</li>
-            <li>Splits com cobertura e estresse</li>
-            <li>Fornecedor avaliado antes de comprar</li>
-            <li>Estoque que gira</li>
-          </ul>
-          <div class="promo-curso-ctas">
-            <a class="promo-curso-cta" href="como-ganhar-dinheiro-vendendo-amostra-de-perfume/">Conhecer o método <span aria-hidden="true">→</span></a>
-            <p>11 módulos · planilha de decisão · aula animada · guia de insumos<br /><strong>R$ 1.117</strong> à vista ou em até 12x · 7 dias de garantia</p>
-          </div>
+        <div id="shelf-controls" hidden>
+          <button id="shelf-previous" aria-label="Grupo anterior de perfumes" aria-controls="showcase">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+          </button>
+          <span id="shelf-page" aria-live="polite"></span>
+          <button id="shelf-next" aria-label="Próximo grupo de perfumes" aria-controls="showcase">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </button>
         </div>
-        <a class="promo-curso-visual reveal" href="como-ganhar-dinheiro-vendendo-amostra-de-perfume/" tabindex="-1" aria-hidden="true">
-          <img src="como-ganhar-dinheiro-vendendo-amostra-de-perfume/midia/pagina-m03.jpg" alt="" loading="lazy" width="720" height="1018" />
-          <img src="como-ganhar-dinheiro-vendendo-amostra-de-perfume/midia/pagina-capa.jpg" alt="" loading="lazy" width="720" height="1018" />
-          <span class="promo-curso-selo"><b>11</b>módulos</span>
+        <a class="explore" href="#catalogo">Ver catálogo
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
         </a>
       </div>
     </section>
 
-    <!-- ══════════ MANIFESTO ══════════ -->
-    <section class="manifesto" aria-label="Manifesto">
-      <p class="manifesto-text reveal">Uma seleção para quem entende que perfume é <em>mais do que cheiro</em> — é presença, memória e assinatura.</p>
-    </section>
-
     <!-- ══════════ CATÁLOGO ══════════ -->
     <section class="catalog section" id="catalogo" aria-label="Catálogo de perfumes">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Pronta entrega</p>
-        <h2 class="section-title">A seleção</h2>
-        <p class="section-sub">Fragrâncias disponíveis agora, com valores para pagamento à vista <span class="nowrap">(PIX e TED)</span>.</p>
+      <div class="catalog-summary" id="jornada-olfativa">
+        <div class="catalog-title">
+          <h2 class="section-title">Perfumes</h2>
+          <p class="catalog-count" id="catalog-count" role="status"></p>
+        </div>
+        <button id="start-journey" aria-haspopup="dialog" hidden>
+          Jornada olfativa
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        </button>
       </div>
 
-      <div class="catalog-tools reveal" role="search">
+      <div class="catalog-tools" role="search">
         <div class="search-field">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="13.6" y1="13.6" x2="18" y2="18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <input type="search" id="search-input" placeholder="Buscar por perfume, marca, família ou nota" aria-label="Buscar por perfume, marca, família olfativa ou nota" autocomplete="off" />
+          <input type="search" id="search-input" placeholder="Perfume, marca ou nota" aria-label="Buscar por perfume, marca, família olfativa ou nota" autocomplete="off" />
         </div>
+        <button id="toggle-filters" aria-controls="filters" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+          Filtros <span></span>
+        </button>
         <div class="filters" id="filters" aria-label="Filtros">
           <div class="filter-group">
             <label class="filter-label" for="filter-brand">Marca</label>
-            <select id="filter-brand" class="filter-select"><option value="">Todas</option></select>
+            <select id="filter-brand" class="filter-select"><option value="">Marca</option></select>
           </div>
           <div class="filter-group">
             <label class="filter-label" for="filter-family">Família olfativa</label>
-            <select id="filter-family" class="filter-select"><option value="">Todas</option></select>
+            <select id="filter-family" class="filter-select"><option value="">Família olfativa</option></select>
           </div>
           <div class="filter-group">
             <label class="filter-label" for="filter-price">Preço</label>
             <select id="filter-price" class="filter-select">
-              <option value="">Todos</option>
+              <option value="">Preço</option>
               <option value="0-1000">Até R$ 1.000</option>
-              <option value="1000-1500">R$ 1.000 – R$ 1.500</option>
+              <option value="1000-1500">R$ 1.001 – R$ 1.500</option>
               <option value="1500-99999">Acima de R$ 1.500</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="sort">Ordenar</label>
+            <select id="sort" class="filter-select">
+              <option value="">Ordenar</option>
+              <option value="asc">Menor preço</option>
+              <option value="desc">Maior preço</option>
+              <option value="name">Nome A–Z</option>
+              <option value="brand">Marca A–Z</option>
             </select>
           </div>
           <button class="filter-clear" id="filter-clear" hidden>Limpar</button>
         </div>
       </div>
 
-      <div class="catalog-summary" id="jornada-olfativa">
-        <p class="catalog-count" id="catalog-count" role="status"></p>
-        <button id="start-journey" aria-haspopup="dialog" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2ZM20 2v5m-2.5-2.5h5"/></svg>
-          Explorar jornada olfativa
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
-        </button>
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- skeletons enquanto carrega -->
       </div>
 
-      <div class="catalog-grid" id="catalog-grid" aria-live="polite">
-        <!-- skeletons enquanto carrega -->
+      <div class="browse" id="browse" hidden>
+        <p id="showing" aria-live="polite"></p>
+        <button id="load-more" class="btn btn--ghost" aria-controls="catalog-grid">Ver mais perfumes</button>
+        <button id="show-all" aria-controls="catalog-grid">Ver todos</button>
       </div>
 
       <div class="catalog-empty" id="catalog-empty" hidden>
@@ -166,12 +160,19 @@
       </div>
     </section>
 
+    <aside id="curso" aria-label="Curso de decants">
+      <a class="course-link" href="como-ganhar-dinheiro-vendendo-amostra-de-perfume/">
+        <img src="como-ganhar-dinheiro-vendendo-amostra-de-perfume/midia/decants.webp" alt="" width="1536" height="1024" loading="lazy" />
+        <span class="course-title"><small>Curso de decants</small>Como ganhar dinheiro vendendo amostra de perfume</span>
+        <span class="course-action">Conhecer o curso <span aria-hidden="true">↗</span></span>
+      </a>
+    </aside>
+
     <!-- ══════════ DESAPEGOS ══════════ -->
     <section class="desapegos section" id="desapegos" aria-label="Desapegos">
       <div class="section-head reveal">
-        <p class="section-eyebrow">Do acervo pessoal</p>
         <h2 class="section-title">Desapegos</h2>
-        <p class="section-sub">Frascos do meu acervo, já usados, com valores para pagamento à vista <span class="nowrap">(PIX e TED)</span>. Nível e estado de cada frasco são confirmados pelo WhatsApp.</p>
+        <p class="section-sub">Estes são perfumes que já usei. Me chame no WhatsApp para conferir o nível e o estado do frasco. Valores à vista por Pix ou TED.</p>
       </div>
 
       <div class="desapegos-tabs reveal" role="tablist" aria-label="Categoria">
@@ -179,7 +180,7 @@
         <button type="button" class="desapegos-tab" role="tab" id="tab-designer" data-tab="designer" aria-selected="false" aria-controls="desapegos-list">Designer <span></span></button>
       </div>
 
-      <div class="catalog-tools reveal" role="search">
+      <div class="catalog-tools" role="search">
         <div class="search-field">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="13.6" y1="13.6" x2="18" y2="18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           <input type="search" id="desapegos-search" placeholder="Buscar por perfume ou marca" aria-label="Buscar desapegos por perfume ou marca" autocomplete="off" />
@@ -187,7 +188,7 @@
         <div class="filters">
           <div class="filter-group">
             <label class="filter-label" for="desapegos-brand">Marca</label>
-            <select id="desapegos-brand" class="filter-select"><option value="">Todas</option></select>
+            <select id="desapegos-brand" class="filter-select"><option value="">Marca</option></select>
           </div>
           <button class="filter-clear" id="desapegos-clear" hidden>Limpar</button>
         </div>
@@ -203,44 +204,24 @@
       </div>
     </section>
 
-    <!-- ══════════ COMO FUNCIONA ══════════ -->
-    <section class="journey section section--sand" aria-label="Como funciona">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">A experiência</p>
-        <h2 class="section-title">Como funciona</h2>
-      </div>
-      <ol class="journey-steps">
-        <li class="journey-step reveal"><span class="journey-num">01</span><p>Explore a seleção.</p></li>
-        <li class="journey-step reveal"><span class="journey-num">02</span><p>Conheça cada fragrância.</p></li>
-        <li class="journey-step reveal"><span class="journey-num">03</span><p>Simule sua forma de pagamento.</p></li>
-        <li class="journey-step reveal"><span class="journey-num">04</span><p>Fale diretamente pelo WhatsApp.</p></li>
-        <li class="journey-step reveal"><span class="journey-num">05</span><p>Escolha a modalidade de envio.</p></li>
-      </ol>
-    </section>
-
     <!-- ══════════ VÍDEOS DO CANAL ══════════ -->
     <section class="videos section" id="videos" aria-label="Vídeos do canal">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">O canal</p>
-        <h2 class="section-title">Resenhas &amp; Conteúdo</h2>
-        <p class="section-sub">Resenhas, comparativos e educação olfativa — o mesmo olhar criterioso do canal, agora com acesso direto às fragrâncias.</p>
+      <div class="videos-head">
+        <h2 class="section-title">No meu canal</h2>
+        <a id="channel-link" href="#" target="_blank" rel="noopener noreferrer">Mais Shorts <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="videos-grid" id="videos-grid"></div>
-      <div class="section-cta reveal">
-        <a class="btn btn--ghost" id="channel-link" href="#" target="_blank" rel="noopener noreferrer">Explorar o canal</a>
-      </div>
+      <div class="videos-grid" id="videos-grid" role="group" aria-label="Shorts em alta"></div>
     </section>
 
     <!-- ══════════ PAGAMENTO ══════════ -->
     <section class="payment section section--dark" id="pagamento" aria-label="Simulação de pagamento">
       <div class="payment-inner">
         <div class="section-head reveal">
-          <p class="section-eyebrow">Condições</p>
-          <h2 class="section-title">Simule seu pagamento</h2>
-          <p class="section-sub">Confira as possibilidades de pagamento e simule diferentes condições antes de concluir sua compra.</p>
+          <h2 class="section-title">Formas de pagamento</h2>
+          <p class="section-sub">Para pagar no cartão, use o simulador e compare as parcelas antes de fechar o pedido.</p>
         </div>
         <ul class="payment-facts reveal">
-          <li><strong>À vista</strong><span>PIX ou TED — valores da seleção</span></li>
+          <li><strong>À vista</strong><span>Preços do catálogo para Pix ou TED</span></li>
           <li><strong>Cartão de crédito</strong><span>À vista ou parcelado via Mercado Pago, NuvemShop e Infinity Pay</span></li>
           <li><strong>Taxas</strong><span>Juros e taxas conforme a plataforma escolhida</span></li>
         </ul>
@@ -253,18 +234,17 @@
     <!-- ══════════ ENTREGA & SEGURANÇA ══════════ -->
     <section class="shipping section" id="entrega" aria-label="Entrega e segurança">
       <div class="section-head reveal">
-        <p class="section-eyebrow">Do frasco até você</p>
-        <h2 class="section-title">Entrega &amp; Segurança</h2>
-        <p class="section-sub">Cada envio é tratado como parte da experiência: embalagem cuidadosa e modalidades com cobertura de seguro informada.</p>
+        <h2 class="section-title">Frete e seguro</h2>
+        <p class="section-sub">Me mande seu CEP e o nome do perfume para consultar o frete. Confira abaixo o limite de seguro de cada transportadora.</p>
       </div>
       <div class="shipping-grid">
-        <article class="ship-card reveal"><h3>Sedex</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;38.057,59</strong></p></article>
-        <article class="ship-card reveal"><h3>PAC</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;4.477,36</strong></p></article>
-        <article class="ship-card reveal"><h3>Uber</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;5.000,00</strong></p><p class="ship-note">Somente São Paulo Capital. A solicitação do Uber é realizada pelo próprio cliente.</p></article>
-        <article class="ship-card reveal"><h3>Jadlog</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;1.000,00</strong></p></article>
-        <article class="ship-card reveal"><h3>Loggi</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;1.000,00</strong></p></article>
-        <article class="ship-card reveal"><h3>Total Express</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;1.000,00</strong></p></article>
-        <article class="ship-card reveal"><h3>J&amp;T Express</h3><p class="ship-cover">Seguro informado de até <strong>R$&nbsp;1.000,00</strong></p></article>
+        <article class="ship-card reveal"><h3>Sedex</h3><p class="ship-cover">Até <strong>R$&nbsp;38.057,59</strong></p></article>
+        <article class="ship-card reveal"><h3>PAC</h3><p class="ship-cover">Até <strong>R$&nbsp;4.477,36</strong></p></article>
+        <article class="ship-card reveal"><h3>Uber</h3><p class="ship-cover">Até <strong>R$&nbsp;5.000,00</strong></p><p class="ship-note">Somente São Paulo Capital. A solicitação do Uber é realizada pelo próprio cliente.</p></article>
+        <article class="ship-card reveal"><h3>Jadlog</h3><p class="ship-cover">Até <strong>R$&nbsp;1.000,00</strong></p></article>
+        <article class="ship-card reveal"><h3>Loggi</h3><p class="ship-cover">Até <strong>R$&nbsp;1.000,00</strong></p></article>
+        <article class="ship-card reveal"><h3>Total Express</h3><p class="ship-cover">Até <strong>R$&nbsp;1.000,00</strong></p></article>
+        <article class="ship-card reveal"><h3>J&amp;T Express</h3><p class="ship-cover">Até <strong>R$&nbsp;1.000,00</strong></p></article>
       </div>
       <p class="shipping-disclaimer reveal">Valores máximos segurados aceitos pelas transportadoras parceiras do Melhor Envio para envios com declaração de conteúdo. Os limites apresentados correspondem às condições informadas para cada modalidade e podem estar sujeitos às regras, disponibilidade, cobertura e condições específicas da transportadora ou serviço utilizado. Frete com seguro por conta do cliente.</p>
       <div class="section-cta reveal">
@@ -275,9 +255,9 @@
     <!-- ══════════ CONTATO ══════════ -->
     <section class="contact section section--sand" id="contato" aria-label="Contato">
       <div class="section-head reveal">
-        <p class="section-eyebrow">Atendimento pessoal</p>
-        <h2 class="section-title">Uma conversa, não um checkout</h2>
-        <p class="section-sub">Cada fragrância é tratada individualmente. Fale diretamente pelo WhatsApp para confirmar disponibilidade, condições e envio.</p>
+        <img class="portrait" src="como-ganhar-dinheiro-vendendo-amostra-de-perfume/midia/joao-gabriel.jpg" alt="João Gabriel Gomes" width="720" height="720" loading="lazy" />
+        <h2 class="section-title">Fale comigo</h2>
+        <p class="section-sub">Me diga qual perfume você quer e para onde vai o pedido. Confirmo a disponibilidade e combinamos o pagamento e o envio pelo WhatsApp.</p>
       </div>
       <div class="section-cta reveal">
         <a class="btn btn--solid" id="contact-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
@@ -295,7 +275,7 @@
         <a href="#catalogo">Perfumes</a>
         <a href="#desapegos">Desapegos</a>
       </nav>
-      <p class="footer-note">Perfumaria de nicho independente. Valores para pagamento à vista; disponibilidade confirmada no atendimento.</p>
+      <p class="footer-note">Perfumaria de nicho independente. Valores à vista. Disponibilidade confirmada no atendimento.</p>
     </div>
   </footer>
 
@@ -363,18 +343,14 @@
           <h2 id="journey-name"></h2>
           <p id="journey-specs"></p>
         </div>
-        <div class="profile">
-          <div class="profile-head">
-            <p id="journey-family"></p>
-            <button id="playback"></button>
-          </div>
-          <div id="tiers"></div>
-          <p id="credit"></p>
-        </div>
+        <section id="impression" aria-live="polite" aria-atomic="true" hidden>
+          <h3>Na sua pele</h3>
+          <p></p>
+        </section>
         <div class="purchase">
           <p><span id="journey-price"></span>à vista · PIX ou TED</p>
           <a id="interest" target="_blank" rel="noopener noreferrer">
-            Tenho interesse
+            <span>Quero esse perfume</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
           </a>
         </div>
@@ -386,10 +362,18 @@
           <p>PIX, TED ou cartão de crédito à vista ou parcelado via Mercado Pago, NuvemShop e Infinity Pay, com taxas e juros da plataforma.</p>
           <p>Envio para todo o Brasil por Sedex, PAC, JadLog, Loggi e outras modalidades. Frete com seguro por conta do cliente.</p>
         </div>
+        <div class="profile">
+          <div class="profile-head">
+            <p id="journey-family"></p>
+            <button id="playback"></button>
+          </div>
+          <div id="tiers"></div>
+          <p id="credit"></p>
+        </div>
       </div>
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=jornada"></script>
+  <script type="module" src="js/app.js?v=galeria"></script>
 </body>
 </html>
