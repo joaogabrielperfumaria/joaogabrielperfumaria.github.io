@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="preload" href="assets/nicho.webp" as="image" />
-  <link rel="stylesheet" href="css/styles.css?v=galeria" />
+  <link rel="stylesheet" href="css/styles.css?v=az" />
   <link rel="stylesheet" href="css/journey.css?v=galeria" />
 
   <script type="application/ld+json">
@@ -61,7 +61,7 @@
 
   <main id="inicio">
 
-    <section class="hero" aria-label="Fragrâncias em destaque">
+    <section class="hero" aria-label="Vitrine por marca e nome">
       <div id="showcase" role="group" aria-label="Escolha um frasco para ver notas e preço"></div>
       <template id="display-photo">
         <svg aria-hidden="true" preserveAspectRatio="xMidYMax meet">
@@ -133,11 +133,10 @@
           <div class="filter-group">
             <label class="filter-label" for="sort">Ordenar</label>
             <select id="sort" class="filter-select">
-              <option value="">Ordenar</option>
+              <option value="">Marca e nome A–Z</option>
               <option value="asc">Menor preço</option>
               <option value="desc">Maior preço</option>
               <option value="name">Nome A–Z</option>
-              <option value="brand">Marca A–Z</option>
             </select>
           </div>
           <button class="filter-clear" id="filter-clear" hidden>Limpar</button>
@@ -374,6 +373,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=galeria"></script>
+  <script type="module" src="js/app.js?v=az"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import { impressionFor } from "./impressions.js";
 import { ingredientIcon } from "./ingredients.js";
-import { displayPhoto, lightFor } from "./showcase.js?v=galeria";
+import { displayPhoto, lightFor } from "./showcase.js?v=az";
 import { bottleShape } from "./bottles.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);

@@ -6,8 +6,8 @@
 import { CONFIG } from "./config.js";
 import { loadCatalog, loadDesapegos } from "./data.js";
 import { FEATURED_VIDEOS } from "./videos.js?v=galeria";
-import { initJourney } from "./journey.js?v=galeria";
-import { alcove, byHouse, renderShowcase } from "./showcase.js?v=galeria";
+import { initJourney } from "./journey.js?v=az";
+import { alcove, renderShowcase } from "./showcase.js?v=az";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -108,6 +108,13 @@ function buildVisual(perfume) {
 }
 
 /* ── Catálogo ─────────────────────────────────────────────── */
+
+const alphabet = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+
+function byBrandAndName(a, b) {
+  return alphabet.compare(a.brand, b.brand) || alphabet.compare(a.name, b.name)
+    || alphabet.compare(a.volume ?? "", b.volume ?? "");
+}
 
 const state = {
   perfumes: [],
@@ -216,9 +223,7 @@ function applyFilters() {
   });
   if (state.sort === "asc") results.sort((a, b) => a.price - b.price);
   if (state.sort === "desc") results.sort((a, b) => b.price - a.price);
-  if (["name", "brand"].includes(state.sort)) {
-    results.sort((a, b) => a[state.sort].localeCompare(b[state.sort], "pt-BR"));
-  }
+  if (state.sort === "name") results.sort((a, b) => alphabet.compare(a.name, b.name));
   return results;
 }
 
@@ -330,9 +335,7 @@ function populateFilters() {
     }
   };
   const unique = (key) =>
-    [...new Set(state.perfumes.map((p) => p[key]).filter(Boolean))].sort((a, b) =>
-      a.localeCompare(b, "pt-BR")
-    );
+    [...new Set(state.perfumes.map((p) => p[key]).filter(Boolean))].sort(alphabet.compare);
 
   fill($("#filter-brand"), unique("brand"));
 
@@ -360,7 +363,8 @@ async function initCatalog() {
     grid.append(msg);
     return;
   }
-  state.perfumes = byHouse(perfumes);
+  // Ordene antes de filtrar ou paginar para manter a sequência em toda a loja.
+  state.perfumes = perfumes.sort(byBrandAndName);
   populateFilters();
   renderCatalog();
   renderShowcase(state.perfumes, journey.open, buildVisual);
@@ -458,9 +462,7 @@ function renderDesapegos() {
   );
 
   const groups = new Map();
-  for (const item of [...results].sort((a, b) =>
-    a.brand.localeCompare(b.brand, "pt-BR") || a.name.localeCompare(b.name, "pt-BR")
-  )) {
+  for (const item of results) {
     if (!groups.has(item.brand)) groups.set(item.brand, []);
     groups.get(item.brand).push(item);
   }
@@ -498,14 +500,14 @@ function fillDesapegoBrands() {
   const sel = $("#desapegos-brand");
   const brands = [
     ...new Set(desapegos.items.filter((i) => i.category === desapegos.tab).map((i) => i.brand)),
-  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  ].sort(alphabet.compare);
   sel.replaceChildren(new Option("Marca", ""), ...brands.map((b) => new Option(b, b)));
 }
 
 async function initDesapegos() {
   const list = $("#desapegos-list");
   try {
-    desapegos.items = await loadDesapegos();
+    desapegos.items = (await loadDesapegos()).sort(byBrandAndName);
   } catch (err) {
     console.error("Desapegos indisponíveis.", err);
     const msg = document.createElement("p");

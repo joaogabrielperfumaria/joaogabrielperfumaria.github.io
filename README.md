@@ -96,9 +96,10 @@ em `fragrances.js`. As fotos ficam em `assets/perfumes/` como WebP 900×900.
 
 ### Vitrine
 
-A abertura percorre o estoque em grupos de cinco. A lista `featured` em
-`js/showcase.js` prioriza alguns frascos. Depois vêm as demais referências
-intercaladas por marca. Setas e gestos de arrastar preservam a busca no catálogo.
+A vitrine, o catálogo, os desapegos e a Jornada Olfativa seguem a ordem de
+marca e nome em português, com desempate por volume. A vitrine percorre o
+estoque em grupos de até cinco. A ordenação manual por preço ou nome vale
+para a grade e a Jornada aberta pelos resultados. Limpar restaura a ordem padrão.
 A grade exibe 12 produtos por vez. A busca, os filtros, a ordenação e a Jornada
 consideram todos os resultados, incluindo as fotos que ainda não foram carregadas.
 
@@ -137,11 +138,11 @@ a foto. Sem contornos, a ficha mostra a foto inteira. Kits exibem o conteúdo.
 
 ### Vídeos
 
-A seção “No meu canal” traz os seis primeiros Shorts da aba “Em alta” de
-[João Gabriel Gomes](https://www.youtube.com/@Jo%C3%A3oGabrielGomes/shorts) em
-23/12/2026. A seleção é manual. Atualize ID e chamada em `js/videos.js` ao
-revisar o canal. As miniaturas vêm do YouTube e os links abrem os Shorts
-diretamente, sem iniciar vídeos na página.
+As tarefas das 10h e das 22h conferem os seis Shorts públicos mais vistos de
+[João Gabriel Gomes](https://www.youtube.com/@Jo%C3%A3oGabrielGomes/shorts)
+na aba “Em alta”. Se os IDs ou a ordem mudarem, atualizam `js/videos.js` mesmo
+com o estoque inalterado. Sem confirmação, mantêm a seleção anterior.
+As miniaturas vêm do YouTube e os links abrem os Shorts diretamente.
 
 ### Segurança
 

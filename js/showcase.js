@@ -1,14 +1,6 @@
 import { bottleShape } from "./bottles.js";
 import { stillShape } from "./still-shapes.js";
 
-// Preferências de exposição, sem duplicar preço, foto ou disponibilidade.
-const featured = [
-  "amouage-line-618", "loumari-saja", "kilian-angel-s-share-paradis",
-  "xerjoff-blue-hope", "house-of-bo-oro-verde",
-  "hind-al-oud-pink-musk", "sospiro-dolce-melodia", "xerjoff-naxos",
-  "mind-games-checkmate", "bdk-parfums-oud-abramad",
-];
-
 // Luz sobre a pedra, nunca sobre o vidro, a tampa ou o rótulo.
 const lighting = new Map([
   ["amouage-line-618", 0], ["oud-abramad", -15], ["vanille-leather", -5],
@@ -85,29 +77,9 @@ export function alcove(p, id, fallback) {
   return box;
 }
 
-// Intercala casas para que uma página não se limite a variações do mesmo frasco.
-export function byHouse(perfumes) {
-  const houses = new Map();
-  for (const p of perfumes) {
-    if (!houses.has(p.brand)) houses.set(p.brand, []);
-    houses.get(p.brand).push(p);
-  }
-  const rows = [];
-  for (const group of houses.values()) {
-    group.forEach((p, i) => (rows[i] ??= []).push(p));
-  }
-  return rows.flat();
-}
-
-export function selectShowcase(perfumes) {
-  const first = featured.map(slug => perfumes.find(p => p.slug === slug && !p.isTester && !p.noBox && bottleShape(p.image)));
-  return [...new Set([...first.filter(Boolean), ...perfumes])];
-}
-
-export function renderShowcase(perfumes, open, fallback) {
+export function renderShowcase(items, open, fallback) {
   const shelf = document.getElementById("showcase");
   const controls = document.getElementById("shelf-controls");
-  const items = selectShowcase(perfumes);
   const visible = Math.min(5, items.length);
   const pages = Math.ceil(items.length / visible);
   let page = 0;
@@ -115,9 +87,7 @@ export function renderShowcase(perfumes, open, fallback) {
   function show(step) {
     page = (page + step + pages) % pages;
     const start = page * visible;
-    const buttons = Array.from({ length: visible }, (_, slot) => {
-      const index = (start + slot) % items.length;
-      const p = items[index];
+    const buttons = items.slice(start, start + visible).map((p, slot) => {
       const button = document.createElement("button");
       button.className = "display-bottle";
       button.type = "button";
@@ -131,7 +101,7 @@ export function renderShowcase(perfumes, open, fallback) {
       brand.textContent = p.brand;
       brand.dataset.price = p.priceFormatted + " à vista";
       button.append(alcove(p, "showcase-" + slot, () => fallback(p)), brand, name);
-      button.addEventListener("click", () => open(index, items));
+      button.addEventListener("click", () => open(start + slot, items));
       return button;
     });
     shelf.replaceChildren(...buttons);

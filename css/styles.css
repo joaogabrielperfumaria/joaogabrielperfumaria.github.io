@@ -574,6 +574,9 @@ button {
 @media (max-width: 1100px) {
   .filter-select { padding-inline: .9rem 1.8rem; background-position: right .55rem center; max-width: 9.4rem; }
 }
+@media (min-width: 901px) {
+  #sort { max-width: none; }
+}
 @media (max-width: 940px) {
   .catalog .catalog-tools { top: 3.85rem; }
 }
@@ -590,6 +593,10 @@ button {
   .search-field input { font-size: 1rem; }
   .filter-clear { justify-self: start; }
   .catalog:has(#toggle-filters[aria-expanded="true"]) .perfume-card { scroll-margin-top: 18.5rem; }
+}
+@media (max-width: 390px) {
+  .filters { grid-template-columns: 1fr 1.25fr; column-gap: .6rem; }
+  .filter-select { padding-right: 1rem; background-position: right center; }
 }
 @media (max-height: 520px) {
   .catalog .catalog-tools { position: static; }
