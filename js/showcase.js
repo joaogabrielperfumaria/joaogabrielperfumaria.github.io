@@ -1,4 +1,4 @@
-import { bottleShape } from "./bottles.js?v=bo40";
+import { bottleShape } from "./bottles.js?v=bo40b";
 import { stillShape } from "./still-shapes.js";
 
 // Luz sobre a pedra, nunca sobre o vidro, a tampa ou o rótulo.
@@ -10,7 +10,8 @@ const lighting = new Map([
   ["balade-sauvage", 4], ["purple-oud", -67], ["goldfield-banks-sunset-hour-dark-peach", -15],
   ["chantilly", 5], ["hind-al-oud-alifi", 28], ["hind-al-oud-patchouli", 10],
   ["hind-al-oud-pink-musk", -43], ["house-of-bo-cosmos", 8], ["house-of-bo-infinitoud", 2],
-  ["house-of-bo-infinitoud-40ml", 2], ["house-of-bo-oro-verde", 60], ["house-of-bo-oro-verde-40ml", 60],
+  ["house-of-bo-cosmos-40ml", 8], ["house-of-bo-infinitoud-40ml", 2],
+  ["house-of-bo-oro-verde", 60], ["house-of-bo-oro-verde-40ml", 60],
   ["initio-oud-for-grace", 12], ["kajal-homme-iii", -16],
   ["kilian-angel-s-share-paradis", 0], ["pink-milk", -77], ["summer-hammer", -17],
   ["loumari-maydan", 93], ["loumari-noble-cavale", 180], ["loumari-saja", -55],

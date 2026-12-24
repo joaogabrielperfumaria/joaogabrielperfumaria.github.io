@@ -1451,6 +1451,7 @@ export const FRAGRANCES = {
   },
   "house-of-bo-cosmos": {
     image: "assets/perfumes/house-of-bo-cosmos.webp",
+    imagesByVolume: { "40ml": "assets/perfumes/house-of-bo-cosmos-40ml.webp" },
     family: "Gourmand Metálico",
     source: "fragrantica.com",
     notes: {

@@ -32,7 +32,7 @@
  *
  * Nenhum campo é inventado: só existe no modelo o que existe na fonte.
  */
-import { FRAGRANCES } from "./fragrances.js?v=bo40";
+import { FRAGRANCES } from "./fragrances.js?v=bo40b";
 
 const CATALOG_URL = new URL("./catalog.json", import.meta.url);
 

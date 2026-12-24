@@ -1,7 +1,7 @@
 import { impressionFor } from "./impressions.js";
 import { ingredientIcon } from "./ingredients.js";
-import { displayPhoto, lightFor } from "./showcase.js?v=bo40";
-import { bottleShape } from "./bottles.js?v=bo40";
+import { displayPhoto, lightFor } from "./showcase.js?v=bo40b";
+import { bottleShape } from "./bottles.js?v=bo40b";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
