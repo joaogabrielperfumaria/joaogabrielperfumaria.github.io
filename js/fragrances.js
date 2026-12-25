@@ -1068,7 +1068,14 @@ export const FRAGRANCES = {
 
   "orto-parisi-seminalis": {
     image: "assets/perfumes/seminalis.webp",
-    source: "ortoparisi.com",
+    family: "Amadeirado Gourmand",
+    perfumer: "Alessandro Gualtieri",
+    source: "fragrantica.com",
+    notes: {
+      top: ["Cravo"],
+      heart: ["Lírio-do-vale", "Framboesa"],
+      base: ["Couro", "Sândalo", "Baunilha", "Açúcar", "Cedro", "Patchouli"],
+    },
   },
 
   "orto-parisi-stercus": {
