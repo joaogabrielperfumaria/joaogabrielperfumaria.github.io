@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:09:14.275Z",
+  "updatedAt": "2026-12-26T02:19:34.217Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -150,17 +150,6 @@
       "noBox": false,
       "price": 1250,
       "status": "Lançamento"
-    },
-    {
-      "id": "gritti-chantilly-edp-100ml",
-      "slug": "gritti-chantilly",
-      "brand": "Gritti",
-      "name": "Chantilly",
-      "volume": "100ml",
-      "concentration": "EDP",
-      "isTester": false,
-      "noBox": false,
-      "price": 900
     },
     {
       "id": "hind-al-oud-alifi-50ml",
