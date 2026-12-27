@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T02:19:34.217Z",
+  "updatedAt": "2026-12-27T01:09:57.487Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -119,16 +119,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1150
-    },
-    {
-      "id": "dior-balade-sauvage-125ml-sem-caixa",
-      "slug": "dior-balade-sauvage",
-      "brand": "Dior",
-      "name": "Balade Sauvage",
-      "volume": "125ml",
-      "isTester": false,
-      "noBox": true,
-      "price": 1750
     },
     {
       "id": "dior-purple-oud-125ml-sem-caixa",
@@ -462,16 +452,6 @@
       "slug": "orto-parisi-boccanera",
       "brand": "Orto Parisi",
       "name": "Boccanera",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 920
-    },
-    {
-      "id": "orto-parisi-brutus-50ml",
-      "slug": "orto-parisi-brutus",
-      "brand": "Orto Parisi",
-      "name": "Brutus",
       "volume": "50ml",
       "isTester": false,
       "noBox": false,
