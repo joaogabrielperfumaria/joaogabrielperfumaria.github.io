@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T01:09:57.487Z",
+  "updatedAt": "2026-12-28T13:06:12.901Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -562,17 +562,6 @@
       "price": 1360
     },
     {
-      "id": "pernoire-naki-extrait-50ml",
-      "slug": "pernoire-naki",
-      "brand": "Pernoire",
-      "name": "Naki",
-      "volume": "50ml",
-      "concentration": "Extrait",
-      "isTester": false,
-      "noBox": false,
-      "price": 1350
-    },
-    {
       "id": "pernoire-otimo-extrait-50ml",
       "slug": "pernoire-otimo",
       "brand": "Pernoire",
@@ -615,17 +604,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1365
-    },
-    {
-      "id": "pernoire-vitias-extrait-50ml",
-      "slug": "pernoire-vitias",
-      "brand": "Pernoire",
-      "name": "Vitias",
-      "volume": "50ml",
-      "concentration": "Extrait",
-      "isTester": false,
-      "noBox": false,
-      "price": 1350
     },
     {
       "id": "rosendo-mateu-5-100ml-tester",
