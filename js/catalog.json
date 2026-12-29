@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T13:06:12.901Z",
+  "updatedAt": "2026-12-29T01:09:41.370Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -452,16 +452,6 @@
       "slug": "orto-parisi-boccanera",
       "brand": "Orto Parisi",
       "name": "Boccanera",
-      "volume": "50ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 920
-    },
-    {
-      "id": "orto-parisi-seminalis-50ml",
-      "slug": "orto-parisi-seminalis",
-      "brand": "Orto Parisi",
-      "name": "Seminalis",
       "volume": "50ml",
       "isTester": false,
       "noBox": false,
