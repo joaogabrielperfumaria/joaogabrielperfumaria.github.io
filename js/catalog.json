@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:56:20.724Z",
+  "updatedAt": "2026-12-30T03:01:50.808Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -30,16 +30,6 @@
       "isTester": false,
       "noBox": false,
       "price": 1200
-    },
-    {
-      "id": "boadicea-the-victorious-1907-100ml",
-      "slug": "boadicea-the-victorious-1907",
-      "brand": "Boadicea The Victorious",
-      "name": "1907",
-      "volume": "100ml",
-      "isTester": false,
-      "noBox": false,
-      "price": 2490
     },
     {
       "id": "boadicea-the-victorious-royal-sapphires-collection",
