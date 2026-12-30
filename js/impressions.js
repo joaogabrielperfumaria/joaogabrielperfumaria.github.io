@@ -8,6 +8,7 @@ export const impressions = {
   "amouage-line-618": "O pêssego aparece primeiro. Quando o couro e o sândalo chegam, o perfume ganha uma elegância que combina com você de linho, à luz de velas.",
   "bdk-parfums-oud-abramad": "A rosa turca aquece no meio do oud e do incenso. Eu escolheria esse pra um jantar em que você já sabe quem quer beijar.",
   "bdk-parfums-vanille-leather": "A baunilha de Madagascar se mistura ao couro como pele quente por baixo de uma jaqueta. Uma boa forma de revelar seu lado mais doce aos poucos.",
+  "boadicea-the-victorious-1907": "Canela e pimenta rosa acendem a conversa, tabaco e fava tonka deixam a noite mais lenta. Vejo você no bar de um hotel antigo, com a elegância de quem não olha o relógio.",
   "boadicea-the-victorious-royal-sapphires-collection": "Seu bom gosto merece uma segunda opinião bem de perto. Que tal Blue Sapphire num pulso, Green Sapphire no outro e alguém especial pra desempatar?",
   "boadicea-the-victorious-the-leather-gift-set": "Eu começaria por Monarch e deixaria Complex pra última prova. Se você gosta de couro, dá gosto descobrir qual dos quatro veste melhor a sua pele.",
   "boadicea-the-victorious-the-woody-gift-set": "Quatro maneiras de usar madeira. Pra presentear, eu incluiria um bilhete escrito à mão com um convite pra estrear um deles com você.",

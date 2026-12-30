@@ -407,6 +407,17 @@ export const FRAGRANCES = {
     },
   },
 
+  "boadicea-the-victorious-1907": {
+    image: "assets/perfumes/boadicea-the-victorious-1907.webp",
+    perfumer: "Christian Provenzano",
+    source: "boadiceaperfume.com",
+    notes: {
+      top: ["Cardamomo", "Canela", "Limão", "Pimenta Rosa"],
+      heart: ["Noz-moscada", "Sálvia", "Violeta", "Cashmeran"],
+      base: ["Âmbar", "Benjoim", "Cedro", "Musgo", "Almíscares", "Tabaco", "Fava Tonka"],
+    },
+  },
+
   "boadicea-the-victorious-azrak": {
     image: "assets/perfumes/azrak.webp",
     source: "boadiceaperfume.com",

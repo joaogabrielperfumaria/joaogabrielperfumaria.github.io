@@ -4,6 +4,7 @@ import { stillShape } from "./still-shapes.js";
 // Luz sobre a pedra, nunca sobre o vidro, a tampa ou o rótulo.
 const lighting = new Map([
   ["amouage-line-618", 0], ["oud-abramad", -15], ["vanille-leather", -5],
+  ["boadicea-the-victorious-1907", -30],
   ["royal-sapphires-set", 172], ["leather-set", 1], ["woody-set", 18],
   ["cuir-de-cerise", -30], ["sambac-rouge", -33], ["mangostino", 78],
   ["patchouli-noir", 65], ["royal-princess-oud", -53], ["dandy-or-not-ga", 22],
