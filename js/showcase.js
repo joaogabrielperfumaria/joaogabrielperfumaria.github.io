@@ -35,7 +35,7 @@ const lighting = new Map([
   ["xerjoff-alexandria-ii", -25], ["avanguardia", 165], ["xerjoff-blue-hope", 175],
   ["xerjoff-ceylon", -23], ["xerjoff-cruz-del-sur-ii", 6], ["erba-gold", 12],
   ["fierezza", -13], ["gibeon", 9], ["louis-xv-rose", -26],
-  ["naxos", 10], ["perseveranza", 45], ["torino21", 190],
+  ["naxos", 10], ["xerjoff-nero70", -8], ["xerjoff-p-33", 14], ["perseveranza", 45], ["torino21", 190],
   ["torino22", 197],
 ]);
 

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T03:01:50.808Z",
+  "updatedAt": "2026-12-31T01:09:32.486Z",
   "items": [
     {
       "id": "amouage-line-618-100ml",
@@ -844,6 +844,26 @@
       "isTester": false,
       "noBox": false,
       "price": 930
+    },
+    {
+      "id": "xerjoff-nero70-100ml",
+      "slug": "xerjoff-nero70",
+      "brand": "Xerjoff",
+      "name": "Nero70",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1250
+    },
+    {
+      "id": "xerjoff-p-33-100ml",
+      "slug": "xerjoff-p-33",
+      "brand": "Xerjoff",
+      "name": "P.33",
+      "volume": "100ml",
+      "isTester": false,
+      "noBox": false,
+      "price": 1180
     },
     {
       "id": "xerjoff-perseveranza-100ml",
