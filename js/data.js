@@ -89,7 +89,7 @@ export async function loadCatalog() {
 const DESAPEGOS_URL = new URL("./desapegos.json", import.meta.url);
 
 /**
- * Desapegos do acervo pessoal (frascos usados), de js/desapegos.json — gerado
+ * Desapegos do acervo pessoal, de js/desapegos.json — gerado
  * por scripts/import-desapegos.py. Independente do catálogo do estoque.
  */
 export async function loadDesapegos() {
@@ -100,11 +100,16 @@ export async function loadDesapegos() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { items } = await res.json();
     if (!Array.isArray(items) || !items.length) throw new Error("Desapegos vazios");
-    return items.map((item) => ({
-      ...item,
-      fullName: [item.brand, item.name, item.concentration, item.volume].filter(Boolean).join(" "),
-      priceFormatted: brl.format(item.price),
-    }));
+    return items.map((item) => {
+      // Agrupa a abreviação da planilha e o nome completo no mesmo filtro.
+      const brand = item.brand === "Initio" ? "Initio Parfums Privés" : item.brand;
+      return {
+        ...item,
+        brand,
+        fullName: [brand, item.name, item.concentration, item.volume].filter(Boolean).join(" "),
+        priceFormatted: brl.format(item.price),
+      };
+    });
   } finally {
     clearTimeout(timer);
   }

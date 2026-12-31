@@ -3,8 +3,8 @@
  * vídeos, navegação e microinterações. Todo conteúdo dinâmico é inserido
  * via textContent / createElement — nunca innerHTML com dados externos.
  */
-import { CONFIG } from "./config.js";
-import { loadCatalog, loadDesapegos } from "./data.js?v=bo40b";
+import { CONFIG } from "./config.js?v=desapegos1";
+import { loadCatalog, loadDesapegos } from "./data.js?v=desapegos1";
 import { FEATURED_VIDEOS } from "./videos.js?v=galeria";
 import { initJourney } from "./journey.js?v=bo40b";
 import { alcove, renderShowcase } from "./showcase.js?v=bo40b";
@@ -417,7 +417,7 @@ function initVideos() {
   });
 }
 
-/* ── Desapegos (acervo pessoal, frascos usados) ───────────── */
+/* ── Desapegos (acervo pessoal) ──────────────────────────── */
 
 const desapegos = { items: [], tab: "nicho", query: "", brand: "" };
 
@@ -434,6 +434,13 @@ function desapegoRow(item) {
   meta.className = "perfume-meta";
   meta.textContent = [item.concentration, item.volume].filter(Boolean).join(" · ");
   text.append(name, meta);
+  if (item.remaining || item.observation) {
+    const condition = document.createElement("span");
+    condition.className = "perfume-meta";
+    const level = item.remaining === "Cheio" ? "Frasco cheio" : item.remaining && `${item.remaining} restantes`;
+    condition.textContent = [level, item.observation].filter(Boolean).join(" · ");
+    text.append(condition);
+  }
 
   const price = document.createElement("span");
   price.className = "desapego-price";
@@ -441,7 +448,10 @@ function desapegoRow(item) {
 
   const link = document.createElement("a");
   link.className = "desapego-link";
-  link.href = waUrl(CONFIG.whatsapp.desapegoMessage.replace("[NOME]", item.fullName));
+  const message = item.remaining && item.observation
+    ? CONFIG.whatsapp.desapegoDetailedMessage
+    : CONFIG.whatsapp.desapegoMessage;
+  link.href = waUrl(message.replace("[NOME]", item.fullName));
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "Tenho interesse";

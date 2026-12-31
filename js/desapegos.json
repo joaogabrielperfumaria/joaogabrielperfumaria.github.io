@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T00:39:58+00:00",
+  "updatedAt": "2026-12-31T00:59:51+00:00",
   "items": [
     {"id": "designer-azzaro-visit-bright-edt-100", "category": "designer", "brand": "Azzaro", "name": "Visit Bright", "concentration": "EDT", "volume": "100ml", "price": 474},
     {"id": "designer-azzaro-the-most-wanted-intense-edt-50", "category": "designer", "brand": "Azzaro", "name": "The Most Wanted Intense", "concentration": "EDT", "volume": "50ml", "price": 388},
@@ -194,6 +194,12 @@
     {"id": "nicho-xerjoff-luxor-oud-stars-parfum-50", "category": "nicho", "brand": "Xerjoff", "name": "Luxor Oud Stars", "concentration": "Parfum", "volume": "50ml", "price": 1418},
     {"id": "nicho-xerjoff-tony-iommi-deified-signed-edition-parfum-50", "category": "nicho", "brand": "Xerjoff", "name": "Tony Iommi Deified Signed Edition", "concentration": "Parfum", "volume": "50ml", "price": 3900},
     {"id": "nicho-xerjoff-tony-iommi-monkey-special-parfum-50", "category": "nicho", "brand": "Xerjoff", "name": "Tony Iommi Monkey Special", "concentration": "Parfum", "volume": "50ml", "price": 1238},
-    {"id": "nicho-xerjoff-xj-1861-decas-edp-100", "category": "nicho", "brand": "Xerjoff", "name": "XJ 1861 Decas", "concentration": "EDP", "volume": "100ml", "price": 1193}
+    {"id": "nicho-xerjoff-xj-1861-decas-edp-100", "category": "nicho", "brand": "Xerjoff", "name": "XJ 1861 Decas", "concentration": "EDP", "volume": "100ml", "price": 1193},
+    {"id": "nicho-initio-parfums-prives-narcotic-delight-eau-de-parfum-90", "category": "nicho", "brand": "Initio Parfums Privés", "name": "Narcotic Delight", "concentration": "Eau de Parfum", "volume": "90ml", "remaining": "100%", "observation": "Novo, lacrado na caixa.", "price": 1480},
+    {"id": "nicho-maison-crivelli-hibiscus-mahajad-extrait-de-parfum-100", "category": "nicho", "brand": "Maison Crivelli", "name": "Hibiscus Mahajád", "concentration": "Extrait de Parfum", "volume": "100ml", "remaining": "Cheio", "observation": "Só testado.", "price": 2890},
+    {"id": "nicho-maison-crivelli-musc-nurasana-extrait-de-parfum-100", "category": "nicho", "brand": "Maison Crivelli", "name": "Musc Nurāsana", "concentration": "Extrait de Parfum", "volume": "100ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 2780},
+    {"id": "nicho-mizensir-golden-oud-edp-100", "category": "nicho", "brand": "Mizensir", "name": "Golden Oud", "concentration": "EDP", "volume": "100ml", "remaining": "98%", "observation": "Frasco bem conservado, com caixa.", "price": 1200},
+    {"id": "nicho-regalien-vanity-oud-extrait-de-parfum-80", "category": "nicho", "brand": "Regalien", "name": "Vanity Oud", "concentration": "Extrait de Parfum", "volume": "80ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 1450},
+    {"id": "nicho-vertus-vanilla-oud-edp-100", "category": "nicho", "brand": "Vertus", "name": "Vanilla Oud", "concentration": "EDP", "volume": "100ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 1400}
   ]
 }

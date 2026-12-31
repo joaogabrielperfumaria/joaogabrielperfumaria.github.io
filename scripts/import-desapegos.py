@@ -1,5 +1,5 @@
 """
-Gera js/desapegos.json a partir das planilhas de desapegos (Designer e Nicho).
+Gera js/desapegos.json a partir das planilhas e de desapegos-avulsos.json.
 
 Uso: python3 -I scripts/import-desapegos.py "Designer Venda.xlsx" "Nicho Venda.xlsx"
 
@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "js" / "desapegos.json"
+AVULSOS = Path(__file__).with_name("desapegos-avulsos.json")
 
 
 def read_rows(path):
@@ -51,19 +52,32 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def parse(path):
+def bottle_key(brand, name, volume, concentration):
+    # A planilha pode abreviar a marca e a concentração (EDP, Extrait).
+    brand = slugify(brand)
+    if brand == "initio-parfums-prives":
+        brand = "initio"
+    conc = slugify(concentration)
+    conc = {"eau-de-parfum": "edp", "extrait-de-parfum": "extrait"}.get(conc, conc)
+    return brand, slugify(name), re.sub(r"\D", "", volume), conc
+
+
+def parse(path, avulsos):
     rows = read_rows(path)
     category = rows[0].get("A", "").strip().lower()
     if category not in ("designer", "nicho"):
         sys.exit(f"{path}: célula A1 deveria ser 'Designer' ou 'Nicho', veio '{category}'.")
     items = []
+    listed = set()
     for r in rows[2:]:
-        if not r.get("A") or not r.get("B") or not r.get("F"):
+        if not r.get("A") or not r.get("B"):
             continue
-        if r.get("G"):
-            continue  # já tem cliente
+        # A planilha prevalece mesmo quando o frasco já tem cliente.
         volume = re.sub(r"\D", "", r.get("D", ""))
         conc = r.get("C", "")
+        listed.add(bottle_key(r["A"], r["B"], volume, conc))
+        if r.get("G") or not r.get("F"):
+            continue
         item = {
             "id": slugify(f"{category} {r['A']} {r['B']} {conc} {volume}"),
             "category": category,
@@ -76,13 +90,23 @@ def parse(path):
             item["volume"] = f"{volume}ml"
         item["price"] = int(float(r["F"]) + 0.5)
         items.append(item)
+    for item in avulsos:
+        if item["category"] != category:
+            continue
+        key = bottle_key(item["brand"], item["name"], item["volume"], item["concentration"])
+        if key in listed or (*key[:3], "") in listed:
+            continue
+        volume = re.sub(r"\D", "", item["volume"])
+        item_id = slugify(f"{category} {item['brand']} {item['name']} {item['concentration']} {volume}")
+        items.append({"id": item_id, **item})
     return items
 
 
 def main(paths):
     if not paths:
         sys.exit(__doc__)
-    items = [i for p in paths for i in parse(p)]
+    avulsos = json.loads(AVULSOS.read_text(encoding="utf-8"))
+    items = [i for p in paths for i in parse(p, avulsos)]
     ids = [i["id"] for i in items]
     dup = {x for x in ids if ids.count(x) > 1}
     if dup:

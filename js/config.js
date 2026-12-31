@@ -19,6 +19,8 @@ export const CONFIG = {
       "Olá! Tenho interesse nos perfumes a pronta entrega. Gostaria de receber mais informações.",
     desapegoMessage:
       "Olá! Tenho interesse no desapego [NOME]. Gostaria de saber o nível e o estado do frasco.",
+    desapegoDetailedMessage:
+      "Olá! Tenho interesse no desapego [NOME]. Ainda está disponível?",
   },
 
   youtube: {

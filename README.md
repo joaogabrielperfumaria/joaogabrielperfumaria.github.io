@@ -32,7 +32,7 @@ Nada precisa ser compilado. Após publicar:
 | Catálogo (itens disponíveis) | [`js/catalog.json`](js/catalog.json), gerado por [`scripts/sync-estoque.mjs`](scripts/sync-estoque.mjs) |
 | Link do canal e do simulador | [`js/config.js`](js/config.js) |
 | Vídeos em destaque | [`js/videos.js`](js/videos.js) |
-| Desapegos (acervo pessoal) | [`js/desapegos.json`](js/desapegos.json), gerado por [`scripts/import-desapegos.py`](scripts/import-desapegos.py) a partir das planilhas Designer/Nicho (linhas com "Cliente" preenchido ficam de fora) |
+| Desapegos (acervo pessoal) | [`js/desapegos.json`](js/desapegos.json), gerado das planilhas Designer/Nicho e de [`scripts/desapegos-avulsos.json`](scripts/desapegos-avulsos.json) |
 | Fotos e pirâmide olfativa | [`js/fragrances.js`](js/fragrances.js) |
 | Modalidades de envio e seguros | [`index.html`](index.html), seção "Frete e seguro" |
 
@@ -61,6 +61,17 @@ js/ingredients.js  — gravuras das notas olfativas
 assets/perfumes/   — fotos oficiais normalizadas (WebP 900×900)
 .claude/serve.mjs  — servidor estático de desenvolvimento
 ```
+
+### Desapegos
+
+Para um frasco fora das planilhas, edite `scripts/desapegos-avulsos.json`.
+Use apenas dados públicos, com preço em reais, nível em `remaining` e estado
+em `observation`. Remova o avulso quando for vendido ou passar para a planilha.
+Após cada alteração, gere a lista com
+`python3 -I scripts/import-desapegos.py "Designer Venda.xlsx" "Nicho Venda.xlsx"`.
+A planilha prevalece para a mesma categoria, marca, perfume, volume e
+concentração. Se a concentração estiver em branco, bastam os demais campos.
+Linhas com "Cliente" preenchido ficam de fora.
 
 ### Fluxo de dados do catálogo
 
