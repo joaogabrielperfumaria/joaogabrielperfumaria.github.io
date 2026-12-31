@@ -21,6 +21,7 @@ export const CONFIG = {
       "Olá! Tenho interesse no desapego [NOME]. Gostaria de saber o nível e o estado do frasco.",
     desapegoDetailedMessage:
       "Olá! Tenho interesse no desapego [NOME]. Ainda está disponível?",
+    desapegoPhotoRequest: "Pode me enviar uma foto para eu conferir o volume restante?",
   },
 
   youtube: {

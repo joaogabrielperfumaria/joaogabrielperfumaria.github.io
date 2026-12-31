@@ -2,7 +2,11 @@
   {"category": "nicho", "brand": "Initio Parfums Privés", "name": "Narcotic Delight", "concentration": "Eau de Parfum", "volume": "90ml", "remaining": "100%", "observation": "Novo, lacrado na caixa.", "price": 1480},
   {"category": "nicho", "brand": "Maison Crivelli", "name": "Hibiscus Mahajád", "concentration": "Extrait de Parfum", "volume": "100ml", "remaining": "Cheio", "observation": "Só testado.", "price": 2890},
   {"category": "nicho", "brand": "Maison Crivelli", "name": "Musc Nurāsana", "concentration": "Extrait de Parfum", "volume": "100ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 2780},
+  {"category": "nicho", "brand": "Maison Francis Kurkdjian", "name": "Oud Satin Mood", "concentration": "EDP", "volume": "75ml", "remaining": "Aproximadamente 60 ml", "observation": "Fabricado em 2016.", "price": 1500},
+  {"category": "nicho", "brand": "Maison Francis Kurkdjian", "name": "Oud Silk Mood", "concentration": "Extrait", "volume": "75ml", "remaining": "Aproximadamente 60 ml", "observation": "Fabricado em 2016.", "price": 1800},
   {"category": "nicho", "brand": "Mizensir", "name": "Golden Oud", "concentration": "EDP", "volume": "100ml", "remaining": "98%", "observation": "Frasco bem conservado, com caixa.", "price": 1200},
   {"category": "nicho", "brand": "Regalien", "name": "Vanity Oud", "concentration": "Extrait de Parfum", "volume": "80ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 1450},
-  {"category": "nicho", "brand": "Vertus", "name": "Vanilla Oud", "concentration": "EDP", "volume": "100ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 1400}
+  {"category": "nicho", "brand": "Roja Parfums", "name": "Candy Aoud", "volume": "50ml", "remaining": "Aproximadamente 45 ml", "observation": "Descontinuado. Frasco fosco vintage.", "volumeByPhoto": true, "price": 4000},
+  {"category": "nicho", "brand": "Vertus", "name": "Vanilla Oud", "concentration": "EDP", "volume": "100ml", "remaining": "99%", "observation": "Novíssimo, na caixa.", "price": 1400},
+  {"category": "nicho", "brand": "Widian", "name": "Liwa", "volume": "50ml", "remaining": "Aproximadamente 35 ml", "price": 900}
 ]

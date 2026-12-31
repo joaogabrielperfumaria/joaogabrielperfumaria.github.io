@@ -66,11 +66,14 @@ assets/perfumes/   — fotos oficiais normalizadas (WebP 900×900)
 
 Para um frasco fora das planilhas, edite `scripts/desapegos-avulsos.json`.
 Use apenas dados públicos, com preço em reais, nível em `remaining` e estado
-em `observation`. Remova o avulso quando for vendido ou passar para a planilha.
+em `observation`. O nível pode ser `Cheio`, uma porcentagem ou uma estimativa
+como `Aproximadamente 45 ml`. Use `volumeByPhoto: true` para solicitar a foto
+do nível pelo WhatsApp. Omita a concentração quando ela não for informada.
+Remova o avulso quando for vendido ou passar para a planilha.
 Após cada alteração, gere a lista com
 `python3 -I scripts/import-desapegos.py "Designer Venda.xlsx" "Nicho Venda.xlsx"`.
 A planilha prevalece para a mesma categoria, marca, perfume, volume e
-concentração. Se a concentração estiver em branco, bastam os demais campos.
+concentração. Se a concentração faltar em uma das fontes, bastam os demais campos.
 Linhas com "Cliente" preenchido ficam de fora.
 
 ### Fluxo de dados do catálogo

@@ -3,7 +3,7 @@
  * vídeos, navegação e microinterações. Todo conteúdo dinâmico é inserido
  * via textContent / createElement — nunca innerHTML com dados externos.
  */
-import { CONFIG } from "./config.js?v=desapegos1";
+import { CONFIG } from "./config.js?v=desapegos2";
 import { loadCatalog, loadDesapegos } from "./data.js?v=desapegos1";
 import { FEATURED_VIDEOS } from "./videos.js?v=galeria";
 import { initJourney } from "./journey.js?v=bo40b";
@@ -438,7 +438,9 @@ function desapegoRow(item) {
     const condition = document.createElement("span");
     condition.className = "perfume-meta";
     const level = item.remaining === "Cheio" ? "Frasco cheio" : item.remaining && `${item.remaining} restantes`;
-    condition.textContent = [level, item.observation].filter(Boolean).join(" · ");
+    const photo = item.volumeByPhoto ? "Peça a foto pelo WhatsApp para conferir o volume." : "";
+    const notes = [item.observation, photo].filter(Boolean).join(" ");
+    condition.textContent = [level, notes].filter(Boolean).join(" · ");
     text.append(condition);
   }
 
@@ -448,10 +450,11 @@ function desapegoRow(item) {
 
   const link = document.createElement("a");
   link.className = "desapego-link";
-  const message = item.remaining && item.observation
+  const message = item.remaining
     ? CONFIG.whatsapp.desapegoDetailedMessage
     : CONFIG.whatsapp.desapegoMessage;
-  link.href = waUrl(message.replace("[NOME]", item.fullName));
+  const photoRequest = item.volumeByPhoto ? CONFIG.whatsapp.desapegoPhotoRequest : "";
+  link.href = waUrl([message.replace("[NOME]", item.fullName), photoRequest].filter(Boolean).join(" "));
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "Tenho interesse";

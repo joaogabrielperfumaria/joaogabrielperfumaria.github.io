@@ -59,7 +59,7 @@ def bottle_key(brand, name, volume, concentration):
         brand = "initio"
     conc = slugify(concentration)
     conc = {"eau-de-parfum": "edp", "extrait-de-parfum": "extrait"}.get(conc, conc)
-    return brand, slugify(name), re.sub(r"\D", "", volume), conc
+    return (brand, slugify(name), re.sub(r"\D", "", volume)), conc
 
 
 def parse(path, avulsos):
@@ -68,14 +68,15 @@ def parse(path, avulsos):
     if category not in ("designer", "nicho"):
         sys.exit(f"{path}: célula A1 deveria ser 'Designer' ou 'Nicho', veio '{category}'.")
     items = []
-    listed = set()
+    listed = {}
     for r in rows[2:]:
         if not r.get("A") or not r.get("B"):
             continue
         # A planilha prevalece mesmo quando o frasco já tem cliente.
         volume = re.sub(r"\D", "", r.get("D", ""))
         conc = r.get("C", "")
-        listed.add(bottle_key(r["A"], r["B"], volume, conc))
+        key, version = bottle_key(r["A"], r["B"], volume, conc)
+        listed.setdefault(key, set()).add(version)
         if r.get("G") or not r.get("F"):
             continue
         item = {
@@ -93,11 +94,13 @@ def parse(path, avulsos):
     for item in avulsos:
         if item["category"] != category:
             continue
-        key = bottle_key(item["brand"], item["name"], item["volume"], item["concentration"])
-        if key in listed or (*key[:3], "") in listed:
+        conc = item.get("concentration", "")
+        key, version = bottle_key(item["brand"], item["name"], item["volume"], conc)
+        # Sem concentração em uma das fontes, evite duplicar o mesmo frasco.
+        if key in listed and (not version or "" in listed[key] or version in listed[key]):
             continue
         volume = re.sub(r"\D", "", item["volume"])
-        item_id = slugify(f"{category} {item['brand']} {item['name']} {item['concentration']} {volume}")
+        item_id = slugify(f"{category} {item['brand']} {item['name']} {conc} {volume}")
         items.append({"id": item_id, **item})
     return items
 
