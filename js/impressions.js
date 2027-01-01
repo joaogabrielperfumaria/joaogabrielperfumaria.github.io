@@ -94,8 +94,6 @@ export const impressions = {
   "xerjoff-gibeon": "A íris da Toscana deixa a rosa com toque de pó de arroz. Uma delicadeza que combina com seu jeito de ajeitar a gola de quem você gosta.",
   "xerjoff-louis-xv-1722-rose": "A framboesa dá à rosa um ar de comemoração. Eu usaria na noite em que você já escolheu com quem quer brindar à meia-noite.",
   "xerjoff-naxos": "O mel amacia a folha de tabaco. É um calor que combina com você de colarinho aberto, dizendo alguma coisa ao pé do ouvido só pra chegar mais perto.",
-  "xerjoff-nero70": "O neroli chega limpo, a baunilha fica rente à pele. Vejo você de preto, com aquela elegância sem esforço, oferecendo a garupa da vespa numa noite quente.",
-  "xerjoff-p-33": "Maçã e toranja abrem luminosas, a canela aquece logo depois. Eu escolheria esse para o seu fim de tarde no terraço, de óculos escuros e segundas intenções.",
   "xerjoff-perseveranza": "Gengibre vivo, depois o toque seco do vetiver. Tem a sua segurança na hora de estender a mão no meio do salão. “Dança comigo?”",
   "xerjoff-torino21": "Menta e manjericão deixam a pele com um frescor verde. Agora imagina isso e o seu sorriso do outro lado da rede. Difícil torcer contra você.",
   "xerjoff-torino22": "O frescor do eucalipto e o amarguinho do mate deixam um ar esportivo. Pra você que sai do jogo, troca a camiseta e já tem um encontro marcado."

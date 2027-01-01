@@ -1236,16 +1236,6 @@ export const FRAGRANCES = {
     },
   },
 
-  "xerjoff-nero70": {
-    image: "assets/perfumes/xerjoff-nero70.webp",
-    source: "xerjoff.com",
-    notes: {
-      top: ["Bergamota", "Laranja", "Limão"],
-      heart: ["Neroli", "Lavanda", "Rosa"],
-      base: ["Baunilha", "Almíscar", "Âmbar"],
-    },
-  },
-
   "xerjoff-nio": {
     image: "assets/perfumes/nio.webp",
     source: "xerjoff.com",
@@ -1253,16 +1243,6 @@ export const FRAGRANCES = {
       top: ["Bergamota", "Pimenta-rosa", "Cardamomo", "Noz-moscada", "Neroli da Tunísia", "Rosa"],
       heart: ["Folhas Verdes", "Jasmim"],
       base: ["Âmbar", "Cedro", "Guaiaco", "Vetiver do Haiti"],
-    },
-  },
-
-  "xerjoff-p-33": {
-    image: "assets/perfumes/xerjoff-p-33.webp",
-    source: "xerjoff.com",
-    notes: {
-      top: ["Maçã", "Bergamota", "Toranja", "Pimenta-rosa"],
-      heart: ["Canela", "Íris", "Cipreste"],
-      base: ["Âmbar", "Cedro", "Almíscar"],
     },
   },
 

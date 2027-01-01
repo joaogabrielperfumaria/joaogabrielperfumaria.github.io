@@ -133,6 +133,9 @@ const LANCAMENTO_ITENS = new Set([
 /** "Marcas" do estoque que não são perfumes (ex.: link de pagamento) e ficam fora do catálogo. */
 const IGNORAR_MARCAS = new Set(["cartao"]);
 
+/** Itens (pelo slug) que o João pediu para não publicar, mesmo com saldo. */
+const IGNORAR_ITENS = new Set(["xerjoff-nero70", "xerjoff-p-33"]);
+
 function slugify(text) {
   return text
     .normalize("NFD")
@@ -211,7 +214,7 @@ for (const row of rows) {
   if (IGNORAR_MARCAS.has(slugify(row.brand ?? ""))) continue;
   const r = parseProduct(row);
   if (r.error) errors.push(r.error);
-  else {
+  else if (!IGNORAR_ITENS.has(r.item.slug)) {
     items.push(r.item);
     warnings.push(...r.warnings);
   }
